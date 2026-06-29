@@ -7528,3 +7528,9 @@ Unconditional classes:
 2026-06-29 13:47:31.607 INFO  [main] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AppDataLifecycleService.importUsersOnStartup() return=null
 2026-06-29 13:47:31.607 INFO  [main] c.e.IMS.config.H2SnapshotManager - H2 snapshot restored: /Users/academia/src/ims_H2/data/tmp/h2-backup.sql
 2026-06-29 13:47:31.607 DEBUG [main] o.s.b.a.ApplicationAvailabilityBean - Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
+2026-06-29 13:47:42.477 DEBUG [SpringApplicationShutdownHook] o.s.w.c.s.GenericWebApplicationContext - Closing org.springframework.web.context.support.GenericWebApplicationContext@5328a9c1, started on Mon Jun 29 13:47:26 JST 2026
+2026-06-29 13:47:42.481 DEBUG [SpringApplicationShutdownHook] o.s.jdbc.core.JdbcTemplate - Executing SQL statement [SCRIPT TO '/Users/academia/src/ims_H2/data/tmp/h2-backup.sql' CHARSET 'UTF-8']
+2026-06-29 13:47:42.489 INFO  [SpringApplicationShutdownHook] c.e.IMS.config.H2SnapshotManager - H2 snapshot exported: /Users/academia/src/ims_H2/data/tmp/h2-backup.sql
+2026-06-29 13:47:42.490 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-29 13:47:42.493 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-06-29 13:47:42.494 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
