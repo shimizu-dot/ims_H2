@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<script id="theme-init">(function(){try{var t=localStorage.getItem("ims-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<script defer th:src="@{/js/theme-toggle.js}"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>入出庫登録</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+  <style>
+    .required-mark { color: #dc3545; font-weight: 700; }
+    #productInfo {
+      background-color: var(--bs-tertiary-bg);
+      color: var(--bs-body-color);
+      border-color: var(--bs-border-color);
+    }
+    .history-table th,
+    .history-table td {
+      vertical-align: middle;
+    }
+    .history-col-date,
+    .history-col-base,
+    .history-col-qty {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">入出庫登録</h1>
+    <a th:href="@{/dashboard}" class="btn btn-outline-secondary">ダッシュボード</a>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 mb-0">登録方式</h2>
+        <div class="btn-group" role="group" aria-label="mode switch">
+          <a class="btn"
+             th:classappend="${mode == 'bulk'} ? ' btn-primary' : ' btn-outline-primary'"
+             th:href="@{/stock(mode='bulk',date=${historyDate},supplierId=${selectedSupplierId})}">一括</a>
+          <a class="btn"
+             th:classappend="${mode == 'single'} ? ' btn-primary' : ' btn-outline-primary'"
+             th:href="@{/stock(mode='single',date=${historyDate},supplierId=${selectedSupplierId})}">単品</a>
+        </div>
+      </div>
+
+      <form th:if="${mode == 'bulk'}" th:action="@{/stock}" method="get" class="row g-2 mb-3">
+        <input type="hidden" name="mode" value="bulk">
+        <div class="col-md-5">
+          <label class="form-label">仕入先</label>
+          <div class="d-flex gap-2">
+            <select class="form-select" name="supplierId">
+              <option value="">選択してください</option>
+              <option th:each="s : ${suppliers}" th:value="${s.id}" th:text="${s.name}" th:selected="${selectedSupplierId != null and selectedSupplierId == s.id}"></option>
+            </select>
+            <button type="submit" class="btn btn-outline-primary text-nowrap">絞込</button>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">日付</label>
+          <input type="date" class="form-control" name="date" th:value="${historyDate}">
+        </div>
+      </form>
+
+      <form th:if="${mode == 'bulk' and selectedSupplierId != null}" th:action="@{/stock/bulk}" method="post" class="mb-4">
+        <input type="hidden" name="supplierId" th:value="${selectedSupplierId}">
+        <input type="hidden" name="mode" value="bulk">
+        <div class="row g-2 mb-3">
+          <div class="col-md-3">
+            <label class="form-label d-block">区分</label>
+            <div class="btn-group" role="group">
+              <input type="radio" class="btn-check" id="bulkInbound" name="movementType" value="INBOUND" checked>
+              <label class="btn btn-outline-success" for="bulkInbound">入庫</label>
+              <input type="radio" class="btn-check" id="bulkOutbound" name="movementType" value="OUTBOUND">
+              <label class="btn btn-outline-danger" for="bulkOutbound">出庫</label>
+              <input type="radio" class="btn-check" id="bulkAdjust" name="movementType" value="ADJUST">
+              <label class="btn btn-outline-secondary" for="bulkAdjust">調整</label>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">日付</label>
+            <input type="date" class="form-control" name="occurredAt" th:value="${historyDate}" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">理由</label>
+            <select class="form-select" name="reason" required>
+              <option value="">選択してください</option>
+              <option value="購入">購入</option>
+              <option value="販売">販売</option>
+              <option value="廃棄">廃棄</option>
+              <option value="移動">移動</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">備考</label>
+            <input type="text" class="form-control" name="note">
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <div class="d-flex gap-2 mb-2">
+            <button type="button" id="selectAllProductsBtn" class="btn btn-sm btn-outline-primary">全選択</button>
+            <button type="button" id="clearAllProductsBtn" class="btn btn-sm btn-outline-secondary">選択解除</button>
+          </div>
+          <table class="table table-sm table-striped align-middle">
+            <thead>
+            <tr>
+              <th>選択</th>
+              <th>JAN</th>
+              <th>商品名</th>
+              <th>基本在庫</th>
+              <th>現在在庫</th>
+              <th>数量</th>
+              <th>有効期限<br><small>yyyy/mm/dd</small></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(supplierProducts)}">
+              <td colspan="7" class="text-center text-muted">対象商品がありません</td>
+            </tr>
+            <tr th:each="p : ${supplierProducts}">
+              <td><input type="checkbox" class="bulk-product-checkbox" name="productIds" th:value="${p.productId}"></td>
+              <td th:text="${p.janCode}"></td>
+              <td th:text="${p.productName}"></td>
+              <td th:text="${p.baseStockQty != null ? p.baseStockQty : '-'}"></td>
+              <td th:text="${p.currentQty}"></td>
+              <td style="max-width:140px;"><input type="number" step="1" class="form-control form-control-sm" th:name="'qty_' + ${p.productId}" value="0"></td>
+              <td style="max-width:170px;"><input type="date" class="form-control form-control-sm" th:name="'expiry_' + ${p.productId}"></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <button type="submit" class="btn btn-primary">一括登録</button>
+      </form>
+      <div th:if="${mode == 'bulk' and selectedSupplierId == null}" class="alert alert-info mb-4">
+        一括登録を行うには、仕入先を選択して絞込してください。
+      </div>
+
+      <hr th:if="${mode == 'single'}">
+      <form th:if="${mode == 'single'}" th:action="@{/stock(date=${historyDate},mode='single')}" th:object="${stockTransactionForm}" method="post" novalidate>
+        <div class="text-danger small mb-2" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></div>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label">JANコード <span class="required-mark">*</span></label>
+            <input type="text" class="form-control" th:field="*{janCode}" id="janCodeInput" maxlength="14">
+            <div class="text-danger small mt-1" th:errors="*{janCode}"></div>
+          </div>
+          <div class="col-md-8">
+            <label class="form-label">商品情報</label>
+            <div id="productInfo" class="form-control">JANコードを入力してください</div>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label d-block">区分 <span class="required-mark">*</span></label>
+            <div class="btn-group" role="group">
+              <input type="radio" class="btn-check" th:field="*{movementType}" id="inboundRadio" value="INBOUND">
+              <label class="btn btn-outline-success" for="inboundRadio">入庫</label>
+              <input type="radio" class="btn-check" th:field="*{movementType}" id="outboundRadio" value="OUTBOUND">
+              <label class="btn btn-outline-danger" for="outboundRadio">出庫</label>
+              <input type="radio" class="btn-check" th:field="*{movementType}" id="adjustRadio" value="ADJUST">
+              <label class="btn btn-outline-secondary" for="adjustRadio">調整</label>
+            </div>
+            <div class="text-danger small mt-1" th:errors="*{movementType}"></div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">日付 <span class="required-mark">*</span></label>
+            <input type="date" class="form-control" th:field="*{occurredAt}" id="occurredAtInput">
+            <div class="text-danger small mt-1" th:errors="*{occurredAt}"></div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">理由 <span class="required-mark">*</span></label>
+            <select class="form-select" th:field="*{reason}">
+              <option value="">選択してください</option>
+              <option value="購入">購入</option>
+              <option value="販売">販売</option>
+              <option value="廃棄">廃棄</option>
+              <option value="移動">移動</option>
+              <option value="その他">その他</option>
+            </select>
+            <div class="text-danger small mt-1" th:errors="*{reason}"></div>
+          </div>
+
+          <div class="col-md-2">
+            <label class="form-label">数量 <span class="required-mark">*</span></label>
+            <input type="number" step="1" class="form-control" th:field="*{quantity}">
+            <div class="form-text">入庫・出庫は1以上、調整はマイナス指定可</div>
+            <div class="text-danger small mt-1" th:errors="*{quantity}"></div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">金額 <span class="required-mark">*</span></label>
+            <input type="number" step="1" min="0" class="form-control" th:field="*{amount}">
+            <div class="text-danger small mt-1" th:errors="*{amount}"></div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">有効期限 <small>yyyy/mm/dd</small></label>
+            <input type="date" class="form-control" th:field="*{expiryDate}">
+            <div class="text-danger small mt-1" th:errors="*{expiryDate}"></div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">備考</label>
+            <input type="text" class="form-control" th:field="*{note}">
+            <div class="text-danger small mt-1" th:errors="*{note}"></div>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">登録</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h6 mb-0">入出庫履歴</h2>
+        <form th:action="@{/stock}" method="get" class="d-flex gap-2 align-items-center">
+          <input type="hidden" name="mode" th:value="${mode}">
+          <input type="hidden" name="supplierId" th:if="${selectedSupplierId != null}" th:value="${selectedSupplierId}">
+          <input type="hidden" name="historyPage" value="0">
+          <input type="hidden" name="historySize" th:value="${historyPageSize}">
+          <input type="date" class="form-control form-control-sm" style="width: 180px;" name="date" th:value="${historyDate}">
+          <button type="submit" class="btn btn-sm btn-outline-primary">表示</button>
+          <a class="btn btn-sm btn-outline-secondary" th:href="@{/stock/export/pdf(date=${historyDate})}" target="_blank" rel="noopener"
+             onclick="return confirm('入出庫履歴PDFを出力します。よろしいですか？');">PDF出力</a>
+        </form>
+      </div>
+
+      <div class="d-flex gap-2 mb-2">
+        <button type="button" id="selectAllHistoryBtn" class="btn btn-sm btn-outline-primary">全選択</button>
+        <button type="button" id="clearAllHistoryBtn" class="btn btn-sm btn-outline-secondary">全解除</button>
+        <form id="historyDeleteForm" th:action="@{/stock/history/delete-selected}" method="post" class="mb-0"
+              onsubmit="return confirm('選択した履歴を削除します。よろしいですか？');">
+          <input type="hidden" name="date" th:value="${historyDate}">
+          <input type="hidden" name="mode" th:value="${mode}">
+          <input type="hidden" name="supplierId" th:if="${selectedSupplierId != null}" th:value="${selectedSupplierId}">
+          <input type="hidden" name="historyPage" th:value="${historyPage != null ? historyPage.number : 0}">
+          <input type="hidden" name="historySize" th:value="${historyPageSize}">
+          <button type="submit" class="btn btn-sm btn-outline-danger">削除</button>
+        </form>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-sm table-striped table-bordered align-middle history-table">
+          <thead>
+          <tr>
+            <th>選択</th>
+            <th class="history-col-date">日付</th>
+            <th>区分</th>
+            <th>JAN</th>
+            <th>商品名</th>
+            <th class="history-col-base">基本数</th>
+            <th class="history-col-qty">数量</th>
+            <th>理由・備考</th>
+            <th>操作</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:if="${#lists.isEmpty(historyRows)}">
+            <td colspan="9" class="text-center text-muted">該当データがありません</td>
+          </tr>
+          <tr th:each="row : ${historyRows}">
+            <td><input type="checkbox" class="form-check-input history-select-checkbox" name="ids" th:value="${row.id}" form="historyDeleteForm"></td>
+            <td class="history-col-date" th:text="${row.date}"></td>
+            <td>
+              <span th:text="${row.movementType == 'INBOUND' ? '入庫' : (row.movementType == 'OUTBOUND' ? '出庫' : '調整')}"
+                    th:class="${row.movementType == 'INBOUND' ? 'badge text-bg-success' : (row.movementType == 'OUTBOUND' ? 'badge text-bg-danger' : 'badge text-bg-secondary')}"></span>
+            </td>
+            <td th:text="${row.janCode}"></td>
+            <td th:text="${row.productName}"></td>
+            <td class="history-col-base" th:text="${row.baseStockQty != null ? row.baseStockQty : '-'}"></td>
+            <td class="history-col-qty" th:text="${row.quantity}"></td>
+            <td th:text="${row.note}"></td>
+            <td>
+              <form th:if="${!row.undone and row.date == T(java.time.LocalDate).now()}" th:action="@{/stock/undo}" method="post" onsubmit="return confirm('この履歴をUNDOします。よろしいですか？');">
+                <input type="hidden" name="movementId" th:value="${row.id}">
+                <input type="hidden" name="date" th:value="${historyDate}">
+                <input type="hidden" name="mode" th:value="${mode}">
+                <input type="hidden" name="supplierId" th:if="${selectedSupplierId != null}" th:value="${selectedSupplierId}">
+                <input type="hidden" name="historyPage" th:value="${historyPage != null ? historyPage.number : 0}">
+                <input type="hidden" name="historySize" th:value="${historyPageSize}">
+                <button type="submit" class="btn btn-sm btn-outline-warning">UNDO</button>
+              </form>
+              <span th:if="${row.undone}" class="badge text-bg-secondary">UNDO済み</span>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3" th:if="${historyPage != null}">
+        <div class="small text-muted"
+             th:text="|全${historyPage.totalElements}件中 ${historyPage.totalElements == 0 ? 0 : historyPage.number * historyPage.size + 1}-${historyPage.totalElements == 0 ? 0 : (historyPage.number * historyPage.size + historyPage.numberOfElements)}件|"></div>
+        <nav aria-label="入出庫履歴ページネーション" th:if="${historyPage.totalPages > 1}">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" th:classappend="${historyPage.first} ? ' disabled'">
+              <a class="page-link"
+                 th:href="@{/stock(date=${historyDate},mode=${mode},supplierId=${selectedSupplierId},historyPage=${historyPage.number - 1},historySize=${historyPageSize})}">前へ</a>
+            </li>
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, historyPage.totalPages - 1)}"
+                th:classappend="${i == historyPage.number} ? ' active'">
+              <a class="page-link"
+                 th:href="@{/stock(date=${historyDate},mode=${mode},supplierId=${selectedSupplierId},historyPage=${i},historySize=${historyPageSize})}"
+                 th:text="${i + 1}"></a>
+            </li>
+            <li class="page-item" th:classappend="${historyPage.last} ? ' disabled'">
+              <a class="page-link"
+                 th:href="@{/stock(date=${historyDate},mode=${mode},supplierId=${selectedSupplierId},historyPage=${historyPage.number + 1},historySize=${historyPageSize})}">次へ</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const janInput = document.getElementById('janCodeInput');
+  const productInfo = document.getElementById('productInfo');
+  const occurredAtInput = document.getElementById('occurredAtInput');
+  let currentFetchId = 0;
+
+  const renderProductInfo = (text) => {
+    if (productInfo) {
+      productInfo.textContent = text;
+    }
+  };
+
+  const fetchProductByJan = async () => {
+    if (!janInput || !productInfo) {
+      return;
+    }
+    const jan = janInput.value.trim();
+    if (!jan) {
+      renderProductInfo('JANコードを入力してください');
+      return;
+    }
+
+    const fetchId = ++currentFetchId;
+    try {
+      const res = await fetch(`/stock/product?janCode=${encodeURIComponent(jan)}`, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!res.ok) {
+        throw new Error('通信に失敗しました');
+      }
+      const data = await res.json();
+      if (fetchId !== currentFetchId) return;
+
+      if (!data.found) {
+        renderProductInfo('該当商品が見つかりません');
+        return;
+      }
+      renderProductInfo(`商品名: ${data.productName} / 現在在庫: ${data.currentQty}`);
+    } catch (e) {
+      if (fetchId !== currentFetchId) return;
+      renderProductInfo('商品情報の取得に失敗しました');
+    }
+  };
+
+  janInput?.addEventListener('blur', fetchProductByJan);
+  if (janInput?.value) {
+    fetchProductByJan();
+  }
+
+  if (occurredAtInput && !occurredAtInput.value) {
+    const today = new Date();
+    const y = today.getFullYear();
+    const m = String(today.getMonth() + 1).padStart(2, '0');
+    const d = String(today.getDate()).padStart(2, '0');
+    occurredAtInput.value = `${y}-${m}-${d}`;
+  }
+
+  const selectAllProductsBtn = document.getElementById('selectAllProductsBtn');
+  const clearAllProductsBtn = document.getElementById('clearAllProductsBtn');
+  const productCheckboxes = Array.from(document.querySelectorAll('.bulk-product-checkbox'));
+  const selectAllHistoryBtn = document.getElementById('selectAllHistoryBtn');
+  const clearAllHistoryBtn = document.getElementById('clearAllHistoryBtn');
+  const historyCheckboxes = Array.from(document.querySelectorAll('.history-select-checkbox'));
+
+  selectAllProductsBtn?.addEventListener('click', () => {
+    productCheckboxes.forEach((cb) => { cb.checked = true; });
+  });
+  clearAllProductsBtn?.addEventListener('click', () => {
+    productCheckboxes.forEach((cb) => { cb.checked = false; });
+  });
+
+  selectAllHistoryBtn?.addEventListener('click', () => {
+    historyCheckboxes.forEach((cb) => { cb.checked = true; });
+  });
+  clearAllHistoryBtn?.addEventListener('click', () => {
+    historyCheckboxes.forEach((cb) => { cb.checked = false; });
+  });
+</script>
+</body>
+</html>

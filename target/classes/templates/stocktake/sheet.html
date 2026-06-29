@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<script id="theme-init">(function(){try{var t=localStorage.getItem("ims-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>棚卸結果入力</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+  <style>
+    .barcode {
+      width: 170px;
+      height: 44px;
+    }
+    .barcode-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .scope-note {
+      font-size: 0.875rem;
+      color: var(--bs-secondary-color);
+    }
+    .category-col {
+      min-width: 120px;
+      white-space: nowrap;
+    }
+    .qty-col {
+      width: 64px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .counted-col {
+      width: 96px;
+      text-align: center;
+    }
+    .counted-qty-input {
+      width: 72px;
+      min-width: 72px;
+      margin: 0 auto;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .diff-qty-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">棚卸結果入力</h1>
+    <a class="btn btn-outline-secondary" th:href="@{/stocktaking/results}">戻る</a>
+  </div>
+
+  <p class="scope-note mb-3">
+    タイプ:
+    <span th:text="${sheet.type == 'ALL' ? 'ALL' : (sheet.type == 'CATEGORY' ? 'カテゴリ' : '棚番')}"></span>
+  </p>
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h6 mb-3">CSV入力</h2>
+      <form th:action="@{'/stocktaking/' + ${sheet.stocktakeId} + '/import'}" method="post" enctype="multipart/form-data" class="row g-2 align-items-end">
+        <div class="col-md-6">
+          <div class="input-group input-group-sm">
+            <button type="button" id="stocktakeCsvSelectBtn" class="btn btn-outline-secondary">選択</button>
+            <input type="text" id="stocktakeCsvFileName" class="form-control" value="ファイル未選択" readonly>
+          </div>
+          <input type="file" id="stocktakeCsvFileInput" class="d-none" name="file" accept=".csv" required>
+        </div>
+        <div class="col-md-3">
+          <button type="submit" class="btn btn-primary">取込</button>
+        </div>
+      </form>
+      <div class="form-text mt-2">フォーマット: `jan_code,counted_qty`</div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <form th:action="@{'/stocktaking/' + ${sheet.stocktakeId} + '/finalize'}" method="post">
+        <div class="mb-2 text-end">
+          <button type="submit" class="btn btn-success">確定</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped table-bordered align-middle">
+            <thead>
+            <tr>
+              <th th:if="${sheet.type == 'CATEGORY'}" class="category-col">カテゴリ</th>
+              <th th:if="${sheet.type == 'SHELF'}">棚番</th>
+              <th>JAN</th>
+              <th>JAN画像</th>
+              <th>商品名</th>
+              <th>規格</th>
+              <th>単位</th>
+              <th class="qty-col">論理</th>
+              <th class="counted-col">実数</th>
+              <th class="qty-col">差異</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(sheet.rows)}">
+              <td th:attr="colspan=${(sheet.type == 'SHELF' or sheet.type == 'CATEGORY') ? 9 : 8}" class="text-center text-muted">対象データがありません</td>
+            </tr>
+            <tr th:each="r,stat : ${sheet.rows}">
+              <td th:if="${sheet.type == 'CATEGORY'}" class="category-col"
+                  th:text="${stat.index == 0 or sheet.rows[stat.index - 1].categoryName != r.categoryName ? r.categoryName : ''}"></td>
+              <td th:if="${sheet.type == 'SHELF'}" th:text="${r.shelfNo}"></td>
+              <td th:text="${r.janCode}"></td>
+              <td>
+                <div class="barcode-wrap">
+                  <canvas class="barcode" th:attr="data-jan=${r.janCode}"></canvas>
+                </div>
+              </td>
+              <td th:text="${r.productName}"></td>
+              <td th:text="${r.spec}"></td>
+              <td th:text="${r.unit}"></td>
+              <td class="logical-qty qty-col" th:text="${r.logicalQty}"></td>
+              <td class="counted-col">
+                <input type="hidden" name="productIds" th:value="${r.productId}">
+                <input type="number" min="0" class="form-control form-control-sm counted-qty-input"
+                       name="countedQtys" th:value="${r.actualQty}" th:attr="data-logical=${r.logicalQty}">
+              </td>
+              <td class="diff-qty-cell qty-col" th:text="${r.diffQty}"></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bwip-js@4.5.1/dist/bwip-js-min.js"></script>
+<script>
+  const toGs1DatabarLimitedText = (rawJan) => {
+    const digits = (rawJan || '').replace(/\D/g, '');
+    if (digits.length === 13) return '(01)0' + digits;
+    if (digits.length === 14) return '(01)' + digits;
+    return null;
+  };
+
+  document.querySelectorAll('canvas.barcode').forEach((el) => {
+    const jan = (el.getAttribute('data-jan') || '').trim();
+    const text = toGs1DatabarLimitedText(jan);
+    if (!text) {
+      el.outerHTML = '<span class="small text-muted">JAN形式外</span>';
+      return;
+    }
+    try {
+      bwipjs.toCanvas(el, {
+        bcid: 'databarlimited',
+        text: text,
+        includetext: false,
+        scaleX: 2,
+        scaleY: 2,
+        height: 10,
+        paddingwidth: 0,
+        paddingheight: 0,
+        backgroundcolor: 'FFFFFF'
+      });
+    } catch (e) {
+      el.outerHTML = '<span class="small text-muted">JAN画像不可</span>';
+    }
+  });
+
+  const recalcDiff = (input) => {
+    const logical = Number(input.getAttribute('data-logical') || '0');
+    const value = (input.value || '').trim();
+    const row = input.closest('tr');
+    const diffCell = row ? row.querySelector('.diff-qty-cell') : null;
+    if (!diffCell) return;
+    if (value === '') {
+      diffCell.textContent = '';
+      return;
+    }
+    const actual = Number(value);
+    if (Number.isNaN(actual)) {
+      diffCell.textContent = '';
+      return;
+    }
+    diffCell.textContent = String(actual - logical);
+  };
+
+  document.querySelectorAll('.counted-qty-input').forEach((input) => {
+    recalcDiff(input);
+    input.addEventListener('input', () => recalcDiff(input));
+  });
+
+  const csvSelectBtn = document.getElementById('stocktakeCsvSelectBtn');
+  const csvFileInput = document.getElementById('stocktakeCsvFileInput');
+  const csvFileName = document.getElementById('stocktakeCsvFileName');
+  csvSelectBtn?.addEventListener('click', () => csvFileInput?.click());
+  csvFileInput?.addEventListener('change', () => {
+    if (csvFileInput.files && csvFileInput.files.length > 0) {
+      csvFileName.value = csvFileInput.files[0].name;
+    } else {
+      csvFileName.value = 'ファイル未選択';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<script id="theme-init">(function(){try{var t=localStorage.getItem("ims-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<script defer th:src="@{/js/theme-toggle.js}"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>発注書作成</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+  <style>
+    .select-col-header {
+      width: 48px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">発注書作成</h1>
+    <a th:href="@{/dashboard}" class="btn btn-outline-secondary">ダッシュボード</a>
+  </div>
+
+  <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+  <form th:action="@{/orders}" method="post" target="_blank" rel="noopener">
+    <input type="hidden" name="shortagePage" th:value="${shortagePage}">
+    <input type="hidden" name="shortageSize" th:value="${shortageSize}">
+    <input type="hidden" name="otherPage" th:value="${otherPage}">
+    <input type="hidden" name="otherSize" th:value="${otherSize}">
+    <div class="card shadow-sm mb-3">
+      <div class="card-body row g-3">
+        <div class="col-md-5">
+          <label class="form-label">仕入先</label>
+          <select name="supplierId" id="supplierSelect" class="form-select" required>
+            <option value="">選択してください</option>
+            <option th:each="s : ${suppliers}"
+                    th:value="${s.id}"
+                    th:text="${s.name}"
+                    th:selected="${selectedSupplierId != null and selectedSupplierId == s.id}"></option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">発注日</label>
+          <input type="date" name="orderDate" class="form-control" th:value="${orderDate}" required>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary w-100">作成</button>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <a th:href="@{/orders}" class="btn btn-outline-secondary w-100">閲覧</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h6 mb-3">現在個数が基本在庫数より少ない商品</h2>
+        <div class="d-flex gap-2 mb-2">
+          <button type="button" id="selectAllShortageBtn" class="btn btn-sm btn-outline-secondary">全選択</button>
+          <button type="button" id="clearAllShortageBtn" class="btn btn-sm btn-outline-secondary">全解除</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle">
+            <thead>
+            <tr>
+              <th class="select-col-header">選択</th>
+              <th>JAN</th>
+              
+              <th>商品名</th>
+              <th>規格</th>
+              <th>基本</th>
+              <th>現数</th>
+              <th>不足</th>
+              <th>推奨</th>
+              <th>注文</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(shortageRows)}">
+              <td colspan="9" class="text-center text-muted">不足在庫の商品はありません</td>
+            </tr>
+            <tr th:each="r : ${shortageRows}">
+              <td><input class="form-check-input" type="checkbox" name="productIds" th:value="${r.productId}"></td>
+              <td th:text="${r.janCode}"></td>
+              
+              <td th:text="${r.productName}"></td>
+              <td th:text="${r.spec}"></td>
+              <td th:text="${r.baseStockQty}"></td>
+              <td th:text="${r.currentQty}"></td>
+              <td th:text="${r.shortageQty}"></td>
+              <td th:text="${r.suggestedOrderQtyBox}"></td>
+              <td style="max-width: 110px;">
+                <input type="number" min="1" step="1" class="form-control form-control-sm"
+                       th:name="'orderQty_' + ${r.productId}"
+                       th:value="${r.suggestedOrderQtyBox}">
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <nav th:if="${shortageTotalPages > 1}" aria-label="不足商品ページング">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" th:classappend="${shortagePage == 0} ? ' disabled'">
+              <a class="page-link"
+                 th:href="@{/orders/new(supplierId=${selectedSupplierId},shortagePage=${shortagePage - 1},shortageSize=${shortageSize},otherPage=${otherPage},otherSize=${otherSize})}">前へ</a>
+            </li>
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, shortageTotalPages - 1)}"
+                th:classappend="${i == shortagePage} ? ' active'">
+              <a class="page-link"
+                 th:href="@{/orders/new(supplierId=${selectedSupplierId},shortagePage=${i},shortageSize=${shortageSize},otherPage=${otherPage},otherSize=${otherSize})}"
+                 th:text="${i + 1}"></a>
+            </li>
+            <li class="page-item" th:classappend="${shortagePage + 1 >= shortageTotalPages} ? ' disabled'">
+              <a class="page-link"
+                 th:href="@{/orders/new(supplierId=${selectedSupplierId},shortagePage=${shortagePage + 1},shortageSize=${shortageSize},otherPage=${otherPage},otherSize=${otherSize})}">次へ</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mt-3">
+      <div class="card-body">
+        <h2 class="h6 mb-3">その他、取り扱い商品の一覧</h2>
+        <div class="d-flex gap-2 mb-2">
+          <button type="button" id="selectAllOtherBtn" class="btn btn-sm btn-outline-secondary">全選択</button>
+          <button type="button" id="clearAllOtherBtn" class="btn btn-sm btn-outline-secondary">全解除</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle">
+            <thead>
+            <tr>
+              <th class="select-col-header">選択</th>
+              <th>JAN</th>
+              <th>商品名</th>
+              <th>規格</th>
+              <th>基本</th>
+              <th>現数</th>
+              <th>推奨</th>
+              <th>注文</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(otherRows)}">
+              <td colspan="8" class="text-center text-muted">表示できる商品はありません</td>
+            </tr>
+            <tr th:each="r : ${otherRows}">
+              <td><input class="form-check-input other-product-checkbox" type="checkbox" name="productIds" th:value="${r.productId}"></td>
+              <td th:text="${r.janCode}"></td>
+              <td th:text="${r.productName}"></td>
+              <td th:text="${r.spec}"></td>
+              <td th:text="${r.baseStockQty}"></td>
+              <td th:text="${r.currentQty}"></td>
+              <td th:text="${r.suggestedOrderQtyBox}"></td>
+              <td style="max-width: 110px;">
+                <input type="number" min="1" step="1" class="form-control form-control-sm"
+                       th:name="'orderQty_' + ${r.productId}"
+                       th:value="${r.suggestedOrderQtyBox}">
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <nav th:if="${otherTotalPages > 1}" aria-label="その他商品ページング">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" th:classappend="${otherPage == 0} ? ' disabled'">
+              <a class="page-link"
+                 th:href="@{/orders/new(supplierId=${selectedSupplierId},shortagePage=${shortagePage},shortageSize=${shortageSize},otherPage=${otherPage - 1},otherSize=${otherSize})}">前へ</a>
+            </li>
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, otherTotalPages - 1)}"
+                th:classappend="${i == otherPage} ? ' active'">
+              <a class="page-link"
+                 th:href="@{/orders/new(supplierId=${selectedSupplierId},shortagePage=${shortagePage},shortageSize=${shortageSize},otherPage=${i},otherSize=${otherSize})}"
+                 th:text="${i + 1}"></a>
+            </li>
+            <li class="page-item" th:classappend="${otherPage + 1 >= otherTotalPages} ? ' disabled'">
+              <a class="page-link"
+                 th:href="@{/orders/new(supplierId=${selectedSupplierId},shortagePage=${shortagePage},shortageSize=${shortageSize},otherPage=${otherPage + 1},otherSize=${otherSize})}">次へ</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </form>
+</div>
+<script>
+  const supplierSelect = document.getElementById('supplierSelect');
+  supplierSelect?.addEventListener('change', () => {
+    const supplierId = supplierSelect.value;
+    const shortageSize = document.querySelector('input[name="shortageSize"]')?.value || '10';
+    const otherSize = document.querySelector('input[name="otherSize"]')?.value || '10';
+    const url = supplierId
+      ? `/orders/new?supplierId=${encodeURIComponent(supplierId)}&shortagePage=0&otherPage=0&shortageSize=${encodeURIComponent(shortageSize)}&otherSize=${encodeURIComponent(otherSize)}`
+      : `/orders/new?shortagePage=0&otherPage=0&shortageSize=${encodeURIComponent(shortageSize)}&otherSize=${encodeURIComponent(otherSize)}`;
+    window.location.href = url;
+  });
+
+  const toggleChecks = (selector, checked) => {
+    document.querySelectorAll(selector).forEach((cb) => { cb.checked = checked; });
+  };
+
+  document.getElementById('selectAllShortageBtn')?.addEventListener('click', () => {
+    toggleChecks('input[name="productIds"]:not(.other-product-checkbox)', true);
+  });
+  document.getElementById('clearAllShortageBtn')?.addEventListener('click', () => {
+    toggleChecks('input[name="productIds"]:not(.other-product-checkbox)', false);
+  });
+  document.getElementById('selectAllOtherBtn')?.addEventListener('click', () => {
+    toggleChecks('.other-product-checkbox', true);
+  });
+  document.getElementById('clearAllOtherBtn')?.addEventListener('click', () => {
+    toggleChecks('.other-product-checkbox', false);
+  });
+</script>
+</body>
+</html>
+
+

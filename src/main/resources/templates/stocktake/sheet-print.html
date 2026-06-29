@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>棚卸作業表印刷</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; color: #111; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border: 1px solid #999; padding: 6px; vertical-align: middle; }
+    th { background: #f3f3f3; }
+    .barcode { width: 160px; height: 40px; }
+    .barcode-wrap { display: flex; justify-content: center; align-items: center; }
+    .category-page { page-break-after: always; break-after: page; }
+    .category-page:last-child { page-break-after: auto; break-after: auto; }
+    .category-title { margin: 0 0 8px 0; font-size: 16px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>棚卸作業表 <span th:text="${sheet.stocktakeNo}"></span></h1>
+
+  <div th:if="${sheet.type == 'CATEGORY'}">
+    <section class="category-page" th:each="g : ${categoryGroups}">
+      <h2 class="category-title">カテゴリ <span th:text="${g.categoryName}"></span></h2>
+      <table>
+        <thead>
+        <tr>
+          <th>JAN</th>
+          <th>JAN画像</th>
+          <th>商品名</th>
+          <th>規格</th>
+          <th>単位</th>
+          <th>論理</th>
+          <th>実数</th>
+          <th>差異</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${g.rows}">
+          <td th:text="${r.janCode}"></td>
+          <td>
+            <div class="barcode-wrap">
+              <canvas class="barcode" th:attr="data-jan=${r.janCode}"></canvas>
+            </div>
+          </td>
+          <td th:text="${r.productName}"></td>
+          <td th:text="${r.spec}"></td>
+          <td th:text="${r.unit}"></td>
+          <td th:text="${r.logicalQty}"></td>
+          <td></td>
+          <td></td>
+        </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <div th:if="${sheet.type != 'CATEGORY'}">
+    <table>
+      <thead>
+      <tr>
+        <th th:if="${sheet.type == 'SHELF'}">棚番</th>
+        <th>JAN</th>
+        <th>JAN画像</th>
+        <th>商品名</th>
+        <th>規格</th>
+        <th>単位</th>
+        <th>論理</th>
+        <th>実数</th>
+        <th>差異</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="r : ${sheet.rows}">
+        <td th:if="${sheet.type == 'SHELF'}" th:text="${r.shelfNo}"></td>
+        <td th:text="${r.janCode}"></td>
+        <td>
+          <div class="barcode-wrap">
+            <canvas class="barcode" th:attr="data-jan=${r.janCode}"></canvas>
+          </div>
+        </td>
+        <td th:text="${r.productName}"></td>
+        <td th:text="${r.spec}"></td>
+        <td th:text="${r.unit}"></td>
+        <td th:text="${r.logicalQty}"></td>
+        <td></td>
+        <td></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bwip-js@4.5.1/dist/bwip-js-min.js"></script>
+  <script>
+    const toGs1DatabarLimitedText = (rawJan) => {
+      const digits = (rawJan || '').replace(/\D/g, '');
+      if (digits.length === 13) return '(01)0' + digits;
+      if (digits.length === 14) return '(01)' + digits;
+      return null;
+    };
+
+    document.querySelectorAll('canvas.barcode').forEach((el) => {
+      const jan = (el.getAttribute('data-jan') || '').trim();
+      const text = toGs1DatabarLimitedText(jan);
+      if (!text) {
+        el.outerHTML = '<span style="font-size:11px;color:#666;">JAN形式外</span>';
+        return;
+      }
+      try {
+        bwipjs.toCanvas(el, {
+          bcid: 'databarlimited',
+          text: text,
+          includetext: false,
+          scaleX: 2,
+          scaleY: 2,
+          height: 9,
+          paddingwidth: 0,
+          paddingheight: 0,
+          backgroundcolor: 'FFFFFF'
+        });
+      } catch (e) {
+        el.outerHTML = '<span style="font-size:11px;color:#666;">JAN画像不可</span>';
+      }
+    });
+
+    window.addEventListener('load', () => {
+      setTimeout(() => window.print(), 250);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<script id="theme-init">(function(){try{var t=localStorage.getItem("ims-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>棚卸結果</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+  <style>
+    .result-header-meta {
+      font-size: 0.9rem;
+      color: var(--bs-secondary-color);
+    }
+    .result-table th {
+      white-space: nowrap;
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .amount-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 10.5pt;
+      }
+      .container {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .btn,
+      script {
+        display: none !important;
+      }
+      .card {
+        border: 1px solid #333 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .card-body {
+        padding: 10px 12px !important;
+      }
+      .table {
+        margin-bottom: 0 !important;
+      }
+      .table th,
+      .table td {
+        border-color: #444 !important;
+        padding: 5px 6px !important;
+      }
+      .table thead th {
+        background: #f2f2f2 !important;
+        color: #000 !important;
+      }
+      .result-title {
+        font-size: 16pt !important;
+        margin-bottom: 2mm !important;
+      }
+      .result-header-meta {
+        font-size: 10pt !important;
+      }
+      .amount-summary {
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        gap: 0.75rem !important;
+      }
+      .amount-summary > div {
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h1 class="h4 mb-1 result-title">棚卸結果表</h1>
+      <div class="result-header-meta">
+        日付: <span th:text="${result.date}"></span>
+      </div>
+    </div>
+    <a class="btn btn-outline-secondary" th:href="@{/stocktaking/results}">戻る</a>
+  </div>
+
+  <div class="d-flex gap-2 mb-3">
+    <button class="btn btn-primary" onclick="window.print()">印刷</button>
+  </div>
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-body py-2">
+      <div><span class="fw-semibold">コメント:</span> <span th:text="${result.comment == null or #strings.isEmpty(result.comment) ? '-' : result.comment}"></span></div>
+      <div class="mt-2 amount-summary">
+        <div>
+          <span class="fw-semibold">論理金額:</span>
+          <span class="num" th:text="${#numbers.formatDecimal(result.logicalTotalAmount, 0, 'COMMA', 0, 'POINT')}"></span>
+        </div>
+        <div>
+          <span class="fw-semibold">実金額:</span>
+          <span class="num" th:text="${#numbers.formatDecimal(result.actualTotalAmount, 0, 'COMMA', 0, 'POINT')}"></span>
+        </div>
+        <div>
+          <span class="fw-semibold">差異金額:</span>
+          <span class="num" th:text="${#numbers.formatDecimal(result.diffTotalAmount, 0, 'COMMA', 0, 'POINT')}"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-sm table-striped table-bordered align-middle result-table">
+          <thead>
+          <tr>
+            <th>JAN</th>
+            <th>商品名</th>
+            <th>規格</th>
+            <th>単位</th>
+            <th>実数</th>
+            <th>差異</th>
+            <th>売価</th>
+            <th>差額</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:if="${#lists.isEmpty(result.rows)}">
+            <td colspan="8" class="text-center text-muted">結果がありません</td>
+          </tr>
+          <tr th:each="r : ${result.rows}">
+            <td th:text="${r.janCode}"></td>
+            <td th:text="${r.productName}"></td>
+            <td th:text="${r.spec}"></td>
+            <td th:text="${r.unit}"></td>
+            <td class="num" th:text="${r.actualQty}"></td>
+            <td class="num" th:text="${r.diffQty}"></td>
+            <td class="num" th:text="${#numbers.formatDecimal(r.sellingPrice, 0, 'COMMA', 0, 'POINT')}"></td>
+            <td class="num" th:text="${#numbers.formatDecimal(r.diffAmount, 0, 'COMMA', 0, 'POINT')}"></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+        <div id="resultPageInfo" class="small text-muted">0件</div>
+        <nav aria-label="棚卸結果ページネーション">
+          <ul id="resultPagination" class="pagination pagination-sm mb-0"></ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const RESULT_PAGE_SIZE = 20;
+  const resultTbody = document.querySelector('.result-table tbody');
+  const resultPageInfo = document.getElementById('resultPageInfo');
+  const resultPagination = document.getElementById('resultPagination');
+  let resultCurrentPage = 0;
+
+  const resultRows = Array.from(resultTbody.querySelectorAll('tr'))
+    .filter((tr) => !tr.querySelector('td[colspan]'));
+
+  const renderResultPagination = () => {
+    const total = resultRows.length;
+    const totalPages = Math.max(1, Math.ceil(total / RESULT_PAGE_SIZE));
+    if (resultCurrentPage >= totalPages) resultCurrentPage = totalPages - 1;
+    const start = total === 0 ? 0 : resultCurrentPage * RESULT_PAGE_SIZE + 1;
+    const end = Math.min(total, (resultCurrentPage + 1) * RESULT_PAGE_SIZE);
+    resultPageInfo.textContent = `全${total}件 ${start}-${end}件`;
+
+    if (totalPages <= 1) {
+      resultPagination.innerHTML = '';
+      return;
+    }
+
+    const pageItem = (label, page, disabled, active) => `
+      <li class="page-item${disabled ? ' disabled' : ''}${active ? ' active' : ''}">
+        <button type="button" class="page-link" data-page="${page}">${label}</button>
+      </li>`;
+
+    let html = pageItem('前へ', resultCurrentPage - 1, resultCurrentPage === 0, false);
+    for (let i = 0; i < totalPages; i++) {
+      html += pageItem(String(i + 1), i, false, i === resultCurrentPage);
+    }
+    html += pageItem('次へ', resultCurrentPage + 1, resultCurrentPage === totalPages - 1, false);
+    resultPagination.innerHTML = html;
+    resultPagination.querySelectorAll('button[data-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = Number(btn.dataset.page);
+        if (Number.isNaN(next) || next < 0 || next >= totalPages || next === resultCurrentPage) return;
+        resultCurrentPage = next;
+        renderResultTable();
+      });
+    });
+  };
+
+  const renderResultTable = () => {
+    const startIndex = resultCurrentPage * RESULT_PAGE_SIZE;
+    const endIndex = startIndex + RESULT_PAGE_SIZE;
+    resultRows.forEach((row, index) => {
+      row.style.display = (index >= startIndex && index < endIndex) ? '' : 'none';
+    });
+    renderResultPagination();
+  };
+
+  renderResultTable();
+</script>
+</body>
+</html>

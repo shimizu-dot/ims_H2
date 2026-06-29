@@ -1,0 +1,11 @@
+﻿name,phone,address,email,contact_person,description
+青山商事,03-1234-1001,東京都港区北青山1-2-3,aoyama@example.com,田中,日用品
+東都物産,03-1234-1002,東京都千代田区丸の内1-1-1,toto@example.com,佐藤,文具
+みなと卸,03-1234-1003,神奈川県横浜市中区1-1,minato@example.com,鈴木,雑貨
+関西サプライ,06-2345-2001,大阪府大阪市北区2-2-2,kansai@example.com,高橋,衛生用品
+北海トレード,011-345-3001,北海道札幌市中央区3-3-3,hokkai@example.com,伊藤,食品
+中部ディストリ,052-456-4001,愛知県名古屋市中村区4-4-4,chubu@example.com,渡辺,家電小物
+九州マーチャンダイズ,092-567-5001,福岡県福岡市博多区5-5-5,kyushu@example.com,山本,日用品
+信越ロジ,026-678-6001,長野県長野市6-6-6,shinetsu@example.com,中村,包装資材
+四国サポート,087-789-7001,香川県高松市7-7-7,shikoku@example.com,小林,清掃用品
+東北パートナーズ,022-890-8001,宮城県仙台市青葉区8-8-8,tohoku@example.com,加藤,備品

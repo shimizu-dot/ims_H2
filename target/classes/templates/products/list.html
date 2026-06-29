@@ -1,0 +1,381 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<script id="theme-init">(function(){try{var t=localStorage.getItem("ims-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<script defer th:src="@{/js/theme-toggle.js}"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品一覧</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .product-image { width: 56px; height: 56px; object-fit: cover; border: 1px solid #dee2e6; border-radius: 6px; }
+    .product-image-placeholder { width: 56px; height: 56px; border: 1px dashed #ced4da; border-radius: 6px; display:flex; align-items:center; justify-content:center; font-size:12px; color:#6c757d; }
+    .sort-link { color: inherit; text-decoration: none; }
+    .sort-link:hover { text-decoration: underline; }
+    .sort-icon { font-size: 0.8em; margin-left: 0.25rem; color: var(--app-muted-text, #6c757d); }
+    .sort-icon.active { color: var(--bs-body-color, #212529); font-weight: 700; }
+    .view-toggle .btn.active { pointer-events: none; }
+    .btn-discontinue,
+    .badge-discontinue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-width: 2.8rem;
+      font-size: 0.78rem;
+    }
+    .product-list-view { display: flex; flex-direction: column; gap: 0.75rem; }
+    .product-list-item { border: 1px solid var(--bs-border-color); border-radius: 0.5rem; padding: 0.75rem; background: var(--bs-card-bg); }
+    .product-list-main { display: flex; gap: 0.75rem; align-items: center; }
+    .product-list-meta { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+    .product-grid-view { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 0.75rem; }
+    .product-grid-item { border: 1px solid var(--bs-border-color); border-radius: 0.5rem; padding: 0.75rem; background: var(--bs-card-bg); }
+    @media (min-width: 768px) { .product-grid-view { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1200px) { .product-grid-view { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">商品一覧</h1>
+    <div class="d-flex gap-2">
+      <a th:href="@{/dashboard}" class="btn btn-outline-secondary">ダッシュボード</a>
+      <a th:href="@{/products/new}" class="btn btn-primary">新規登録</a>
+    </div>
+  </div>
+
+  <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+  <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <h2 class="h6 mb-3">検索</h2>
+      <form id="productSearchForm" class="row g-2">
+        <div class="col-md-4">
+          <label class="form-label">JANコード</label>
+          <input type="text" class="form-control" id="searchJanCode" name="janCode" placeholder="部分一致">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">商品名</label>
+          <input type="text" class="form-control" id="searchProductName" name="productName" placeholder="部分一致">
+        </div>
+        <div class="col-md-4 d-flex align-items-end gap-2">
+          <button type="submit" class="btn btn-outline-primary">検索</button>
+          <button type="button" id="clearSearchBtn" class="btn btn-outline-secondary">クリア</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <button type="button" id="checkAllProductsBtn" class="btn btn-sm btn-outline-secondary">全選択</button>
+        <button type="button" id="clearAllProductsBtn" class="btn btn-sm btn-outline-secondary">解除</button>
+        <form id="bulkDeleteProductsForm" th:action="@{/products/delete-selected}" method="post" class="mb-0 ms-3"
+              onsubmit="return confirm('選択した商品を削除します。よろしいですか？');">
+          <button type="submit" class="btn btn-sm btn-outline-danger">削除</button>
+        </form>
+        <div class="ms-auto btn-group btn-group-sm view-toggle" role="group" aria-label="表示切替">
+          <button type="button" class="btn btn-outline-secondary" data-view-mode="table">テーブル</button>
+          <button type="button" class="btn btn-outline-secondary" data-view-mode="list">リスト</button>
+          <button type="button" class="btn btn-outline-secondary" data-view-mode="grid">グリッド</button>
+        </div>
+      </div>
+
+      <div id="tableView" class="product-view table-responsive">
+        <table class="table table-sm table-striped align-middle">
+          <thead>
+          <tr>
+            <th style="width:1%">選択</th>
+            <th>ID</th>
+            <th>
+              <a class="sort-link"
+                 th:href="@{/products(page=0,size=${page.size},sortBy='jan',sortDir=${janNextDir})}">
+                JANコード
+                <span class="sort-icon"
+                      th:classappend="${sortBy == 'jan'} ? ' active' : ''"
+                      th:text="${sortBy == 'jan' ? (sortDir == 'asc' ? '▲' : '▼') : '▲▼'}"></span>
+              </a>
+            </th>
+            <th>
+              <a class="sort-link"
+                 th:href="@{/products(page=0,size=${page.size},sortBy='productName',sortDir=${productNameNextDir})}">
+                商品名
+                <span class="sort-icon"
+                      th:classappend="${sortBy == 'productName'} ? ' active' : ''"
+                      th:text="${sortBy == 'productName' ? (sortDir == 'asc' ? '▲' : '▼') : '▲▼'}"></span>
+              </a>
+            </th>
+            <th>規格</th>
+            <th>EC</th>
+            <th>画像</th>
+            <th>基本</th>
+            <th>
+              <a class="sort-link"
+                 th:href="@{/products(page=0,size=${page.size},sortBy='currentQty',sortDir=${currentQtyNextDir})}">
+                実数
+                <span class="sort-icon"
+                      th:classappend="${sortBy == 'currentQty'} ? ' active' : ''"
+                      th:text="${sortBy == 'currentQty' ? (sortDir == 'asc' ? '▲' : '▼') : '▲▼'}"></span>
+              </a>
+            </th>
+            <th>操作</th>
+          </tr>
+          </thead>
+          <tbody id="productsTbody">
+          <tr th:if="${#lists.isEmpty(products)}">
+            <td colspan="10" class="text-center text-muted">該当データがありません</td>
+          </tr>
+          <tr th:each="p : ${products}"
+              th:attr="data-id=${p.id},data-jan=${p.janCode},data-name=${p.productName},data-spec=${p.spec},data-ec=${p.ecCheck},data-image=${p.imagePath},data-base=${p.baseStockQty},data-current=${p.currentQty},data-discontinued=${p.discontinued}">
+            <td><input type="checkbox" class="form-check-input product-select-checkbox" name="ids" th:value="${p.id}" form="bulkDeleteProductsForm"></td>
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.janCode}"></td>
+            <td th:text="${p.productName}"></td>
+            <td th:text="${p.spec}"></td>
+            <td>
+              <span th:if="${p.ecCheck == true}" class="badge text-bg-success">ON</span>
+              <span th:if="${p.ecCheck != true}" class="badge text-bg-secondary">OFF</span>
+            </td>
+            <td>
+              <img th:if="${p.imagePath != null and !#strings.isEmpty(p.imagePath)}" th:src="${p.imagePath}" alt="商品画像" class="product-image">
+              <div th:if="${p.imagePath == null or #strings.isEmpty(p.imagePath)}" class="product-image-placeholder">No Image</div>
+            </td>
+            <td th:text="${p.baseStockQty}"></td>
+            <td th:text="${p.currentQty}"></td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <a th:href="@{'/products/' + ${p.id} + '/edit'}" class="btn btn-sm btn-outline-primary">編集</a>
+                <form th:if="${p.discontinued != true}" th:action="@{'/products/' + ${p.id} + '/discontinue'}" method="post"
+                      onsubmit="return confirm('この商品を取り扱い中止にします。よろしいですか？');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger btn-discontinue">中止</button>
+                </form>
+                <span th:if="${p.discontinued == true}" class="badge text-bg-danger badge-discontinue">中止</span>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="listView" class="product-view d-none"></div>
+      <div id="gridView" class="product-view d-none"></div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3" th:if="${page != null}">
+        <div class="small text-muted"
+             th:text="|全${page.totalElements}件中 ${page.totalElements == 0 ? 0 : page.number * page.size + 1}-${page.totalElements == 0 ? 0 : (page.number * page.size + page.numberOfElements)}件|"></div>
+        <nav aria-label="商品ページネーション" th:if="${page.totalPages > 1}">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item" th:classappend="${page.first} ? ' disabled'">
+              <a class="page-link" th:href="@{/products(page=${page.number - 1},size=${page.size},sortBy=${sortBy},sortDir=${sortDir})}">前へ</a>
+            </li>
+            <li class="page-item" th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}" th:classappend="${i == page.number} ? ' active'">
+              <a class="page-link" th:href="@{/products(page=${i},size=${page.size},sortBy=${sortBy},sortDir=${sortDir})}" th:text="${i + 1}"></a>
+            </li>
+            <li class="page-item" th:classappend="${page.last} ? ' disabled'">
+              <a class="page-link" th:href="@{/products(page=${page.number + 1},size=${page.size},sortBy=${sortBy},sortDir=${sortDir})}">次へ</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const searchForm = document.getElementById('productSearchForm');
+  const clearBtn = document.getElementById('clearSearchBtn');
+  const janInput = document.getElementById('searchJanCode');
+  const nameInput = document.getElementById('searchProductName');
+  const tbody = document.getElementById('productsTbody');
+  const listView = document.getElementById('listView');
+  const gridView = document.getElementById('gridView');
+  const tableView = document.getElementById('tableView');
+  const viewButtons = Array.from(document.querySelectorAll('[data-view-mode]'));
+  const VIEW_MODE_KEY = 'products-view-mode';
+
+  const escapeHtml = (value) => {
+    if (value == null) return '';
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  };
+
+  const actionHtml = (safeId, discontinued) => `
+    <div class="d-flex flex-wrap gap-1">
+      <a href="/products/${safeId}/edit" class="btn btn-sm btn-outline-primary">編集</a>
+      ${discontinued
+        ? '<span class="badge text-bg-danger badge-discontinue">中止</span>'
+        : `<form action="/products/${safeId}/discontinue" method="post" onsubmit="return confirm('この商品を取り扱い中止にします。よろしいですか？');"><button type="submit" class="btn btn-sm btn-outline-danger btn-discontinue">中止</button></form>`}
+    </div>
+  `;
+
+  const setViewMode = (mode) => {
+    const normalized = ['table', 'list', 'grid'].includes(mode) ? mode : 'table';
+    tableView.classList.toggle('d-none', normalized !== 'table');
+    listView.classList.toggle('d-none', normalized !== 'list');
+    gridView.classList.toggle('d-none', normalized !== 'grid');
+    viewButtons.forEach((btn) => {
+      const active = btn.dataset.viewMode === normalized;
+      btn.classList.toggle('active', active);
+      btn.classList.toggle('btn-secondary', active);
+      btn.classList.toggle('btn-outline-secondary', !active);
+    });
+    localStorage.setItem(VIEW_MODE_KEY, normalized);
+  };
+
+  const getStoredMode = () => localStorage.getItem(VIEW_MODE_KEY) || 'table';
+
+  const renderRows = (rows) => {
+    if (!Array.isArray(rows) || rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="10" class="text-center text-muted">該当データがありません</td></tr>';
+      listView.innerHTML = '<div class="text-center text-muted py-4">該当データがありません</div>';
+      gridView.innerHTML = '<div class="text-center text-muted py-4">該当データがありません</div>';
+      return;
+    }
+
+    tbody.innerHTML = rows.map((p) => {
+      const imageHtml = p.imagePath
+        ? `<img src="${escapeHtml(p.imagePath)}" alt="商品画像" class="product-image">`
+        : '<div class="product-image-placeholder">No Image</div>';
+      const safeId = encodeURIComponent(p.id);
+
+      return `
+        <tr>
+          <td><input type="checkbox" class="form-check-input product-select-checkbox" name="ids" value="${escapeHtml(p.id)}" form="bulkDeleteProductsForm"></td>
+          <td>${escapeHtml(p.id)}</td>
+          <td>${escapeHtml(p.janCode)}</td>
+          <td>${escapeHtml(p.productName)}</td>
+          <td>${escapeHtml(p.spec || '')}</td>
+          <td>${p.ecCheck ? '<span class="badge text-bg-success">ON</span>' : '<span class="badge text-bg-secondary">OFF</span>'}</td>
+          <td>${imageHtml}</td>
+          <td>${escapeHtml(p.baseStockQty)}</td>
+          <td>${escapeHtml(p.currentQty ?? 0)}</td>
+          <td>${actionHtml(safeId, !!p.discontinued)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    listView.innerHTML = `
+      <div class="product-list-view">
+        ${rows.map((p) => {
+          const safeId = encodeURIComponent(p.id);
+          const imageHtml = p.imagePath
+            ? `<img src="${escapeHtml(p.imagePath)}" alt="商品画像" class="product-image">`
+            : '<div class="product-image-placeholder">No Image</div>';
+          return `
+            <div class="product-list-item">
+              <div class="product-list-main">
+                <input type="checkbox" class="form-check-input product-select-checkbox" name="ids" value="${escapeHtml(p.id)}" form="bulkDeleteProductsForm">
+                ${imageHtml}
+                <div>
+                  <div class="fw-semibold">${escapeHtml(p.productName)}</div>
+                  <div class="small text-muted">JAN: ${escapeHtml(p.janCode)}</div>
+                  <div class="small">${escapeHtml(p.spec || '')}</div>
+                  <div class="small">EC: ${p.ecCheck ? 'ON' : 'OFF'}</div>
+                </div>
+              </div>
+              <div class="product-list-meta small">
+                <div>ID: ${escapeHtml(p.id)}</div>
+                <div>基本: ${escapeHtml(p.baseStockQty)}</div>
+                <div>実数: ${escapeHtml(p.currentQty ?? 0)}</div>
+              </div>
+              <div class="mt-2">${actionHtml(safeId, !!p.discontinued)}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    gridView.innerHTML = `
+      <div class="product-grid-view">
+        ${rows.map((p) => {
+          const safeId = encodeURIComponent(p.id);
+          const imageHtml = p.imagePath
+            ? `<img src="${escapeHtml(p.imagePath)}" alt="商品画像" class="product-image">`
+            : '<div class="product-image-placeholder">No Image</div>';
+          return `
+            <div class="product-grid-item">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <input type="checkbox" class="form-check-input product-select-checkbox" name="ids" value="${escapeHtml(p.id)}" form="bulkDeleteProductsForm">
+                <span class="small text-muted">ID: ${escapeHtml(p.id)}</span>
+              </div>
+              <div class="d-flex gap-2 mb-2">
+                ${imageHtml}
+                <div>
+                  <div class="fw-semibold">${escapeHtml(p.productName)}</div>
+                  <div class="small text-muted">JAN: ${escapeHtml(p.janCode)}</div>
+                  <div class="small">EC: ${p.ecCheck ? 'ON' : 'OFF'}</div>
+                </div>
+              </div>
+              <div class="small mb-1">${escapeHtml(p.spec || '')}</div>
+              <div class="small mb-2">基本: ${escapeHtml(p.baseStockQty)} / 実数: ${escapeHtml(p.currentQty ?? 0)}</div>
+              ${actionHtml(safeId, !!p.discontinued)}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  };
+
+  const initialRows = () => Array.from(tbody.querySelectorAll('tr[data-id]')).map((tr) => ({
+    id: tr.dataset.id,
+    janCode: tr.dataset.jan || '',
+    productName: tr.dataset.name || '',
+    spec: tr.dataset.spec || '',
+    ecCheck: tr.dataset.ec === 'true',
+    imagePath: tr.dataset.image || '',
+    baseStockQty: tr.dataset.base || 0,
+    currentQty: tr.dataset.current || 0,
+    discontinued: tr.dataset.discontinued === 'true'
+  }));
+
+  const fetchSearch = async () => {
+    const params = new URLSearchParams({
+      janCode: janInput.value || '',
+      productName: nameInput.value || ''
+    });
+    const response = await fetch(`/products/search?${params.toString()}`, {
+      method: 'GET',
+      headers: { 'Accept': 'application/json' }
+    });
+    if (!response.ok) {
+      throw new Error('検索に失敗しました');
+    }
+    renderRows(await response.json());
+  };
+
+  searchForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try { await fetchSearch(); } catch (err) { alert(err.message); }
+  });
+
+  clearBtn.addEventListener('click', async () => {
+    janInput.value = '';
+    nameInput.value = '';
+    try { await fetchSearch(); } catch (err) { alert(err.message); }
+  });
+
+  document.getElementById('checkAllProductsBtn')?.addEventListener('click', () => {
+    document.querySelectorAll('.product-select-checkbox').forEach((cb) => { cb.checked = true; });
+  });
+
+  document.getElementById('clearAllProductsBtn')?.addEventListener('click', () => {
+    document.querySelectorAll('.product-select-checkbox').forEach((cb) => { cb.checked = false; });
+  });
+
+  viewButtons.forEach((btn) => btn.addEventListener('click', () => setViewMode(btn.dataset.viewMode)));
+  renderRows(initialRows());
+  setViewMode(getStoredMode());
+</script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<script id="theme-init">(function(){try{var t=localStorage.getItem("ims-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<script defer th:src="@{/js/theme-toggle.js}"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>棚卸表の作成</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">棚卸表の作成</h1>
+    <a th:href="@{/dashboard}" class="btn btn-outline-secondary">ダッシュボード</a>
+  </div>
+
+  <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+  <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <form th:action="@{/stocktaking}" method="post" class="row g-3">
+        <div class="col-12 d-flex justify-content-end gap-2">
+          <button type="submit" name="outputType" value="pdf" class="btn btn-primary">PDF印刷</button>
+          <button type="submit" name="outputType" value="csv" class="btn btn-outline-primary">CSV出力</button>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">タイプ</label>
+          <select name="scopeType" class="form-select">
+            <option value="ALL">ALL</option>
+            <option value="CATEGORY">カテゴリ</option>
+            <option value="SHELF">棚番</option>
+          </select>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">コメント</label>
+          <input type="text" class="form-control" name="comment" placeholder="棚卸コメント">
+        </div>
+        <div id="categoryFilterBlock" class="col-12 d-none">
+          <label class="form-label mb-2">カテゴリ絞り込み（複数選択可）</label>
+          <div class="d-flex flex-wrap gap-3">
+            <label class="form-check-label d-flex align-items-center gap-2"
+                   th:each="c : ${categories}">
+              <input class="form-check-input type-filter category-filter-check"
+                     type="checkbox"
+                     th:value="${c.id}">
+              <span th:text="${c.categoryName}"></span>
+            </label>
+          </div>
+        </div>
+        <div id="shelfFilterBlock" class="col-12 d-none">
+          <label class="form-label mb-2">棚番絞り込み（先頭文字）</label>
+          <div id="shelfInitialFilterContainer" class="d-flex flex-wrap gap-3"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="h6 mb-3">一覧プレビュー</h2>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped table-bordered align-middle">
+          <thead>
+          <tr>
+            <th id="previewCategoryHeader" class="d-none">カテゴリ</th>
+            <th id="previewShelfHeader" class="d-none">棚番</th>
+            <th>JAN</th>
+            <th>JAN画像</th>
+            <th>商品名</th>
+            <th>規格</th>
+            <th>単位</th>
+            <th>論理</th>
+            <th>実数</th>
+            <th>差異</th>
+          </tr>
+          </thead>
+          <tbody id="previewTbody">
+          <tr>
+            <td colspan="10" class="text-center text-muted">タイプを選択してください</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3">
+        <div id="previewPageInfo" class="small text-muted">0件</div>
+        <nav aria-label="一覧プレビューページネーション">
+          <ul id="previewPagination" class="pagination pagination-sm mb-0"></ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bwip-js@4.5.1/dist/bwip-js-min.js"></script>
+<script th:inline="javascript">
+  const shelfRows = /*[[${shelves}]]*/ [];
+</script>
+<script>
+  const formEl = document.querySelector('form[method="post"][action="/stocktaking"]');
+  const scopeTypeEl = document.querySelector('select[name="scopeType"]');
+  const categoryFilterBlock = document.getElementById('categoryFilterBlock');
+  const shelfFilterBlock = document.getElementById('shelfFilterBlock');
+  const categoryFilterChecks = Array.from(document.querySelectorAll('.category-filter-check'));
+  const shelfInitialFilterContainer = document.getElementById('shelfInitialFilterContainer');
+  const shelfToInitial = new Map();
+  const shelfIdsByInitial = new Map();
+  const tbody = document.getElementById('previewTbody');
+  const categoryHeader = document.getElementById('previewCategoryHeader');
+  const shelfHeader = document.getElementById('previewShelfHeader');
+  const pageInfo = document.getElementById('previewPageInfo');
+  const pagination = document.getElementById('previewPagination');
+  const PAGE_SIZE = 20;
+  let previewRows = [];
+  let currentPage = 0;
+
+  const firstChar = (value) => {
+    const text = (value || '').trim();
+    return text.length === 0 ? '' : text.substring(0, 1);
+  };
+
+  const initShelfInitialFilters = () => {
+    const initials = new Set();
+    (Array.isArray(shelfRows) ? shelfRows : []).forEach((s) => {
+      const id = s?.id;
+      const initial = firstChar(s?.shelfName || s?.displayCode || '');
+      if (id == null || initial === '') return;
+      shelfToInitial.set(String(id), initial);
+      if (!shelfIdsByInitial.has(initial)) {
+        shelfIdsByInitial.set(initial, []);
+      }
+      shelfIdsByInitial.get(initial).push(String(id));
+      initials.add(initial);
+    });
+
+    const sorted = Array.from(initials).sort((a, b) => a.localeCompare(b, 'ja'));
+    shelfInitialFilterContainer.innerHTML = sorted.map((ch) => `
+      <label class="form-check-label d-flex align-items-center gap-2">
+        <input class="form-check-input type-filter shelf-initial-check" type="checkbox" value="${ch}">
+        <span>${ch}</span>
+      </label>
+    `).join('');
+  };
+
+  const selectedCategoryIds = () =>
+    categoryFilterChecks.filter((el) => el.checked).map((el) => el.value);
+
+  const selectedShelfIds = () => {
+    const selectedInitials = Array.from(document.querySelectorAll('.shelf-initial-check:checked'))
+      .map((el) => el.value);
+    const ids = new Set();
+    selectedInitials.forEach((ch) => {
+      (shelfIdsByInitial.get(ch) || []).forEach((id) => ids.add(id));
+    });
+    return Array.from(ids);
+  };
+
+  const updateTypeFilterVisibility = () => {
+    const scopeType = scopeTypeEl?.value || 'ALL';
+    categoryFilterBlock.classList.toggle('d-none', scopeType !== 'CATEGORY');
+    shelfFilterBlock.classList.toggle('d-none', scopeType !== 'SHELF');
+  };
+
+  const toGs1DatabarLimitedText = (rawJan) => {
+    const digits = (rawJan || '').replace(/\D/g, '');
+    if (digits.length === 13) return '(01)0' + digits;
+    if (digits.length === 14) return '(01)' + digits;
+    return null;
+  };
+
+  const renderBarcodes = () => {
+    document.querySelectorAll('canvas.preview-barcode').forEach((el) => {
+      const jan = (el.getAttribute('data-jan') || '').trim();
+      const text = toGs1DatabarLimitedText(jan);
+      if (!text) {
+        el.outerHTML = '<span class="small text-muted">JAN形式外</span>';
+        return;
+      }
+      try {
+        bwipjs.toCanvas(el, {
+          bcid: 'databarlimited', text, includetext: false, scaleX: 2, scaleY: 2, height: 9,
+          paddingwidth: 0, paddingheight: 0, backgroundcolor: 'FFFFFF'
+        });
+      } catch (e) {
+        el.outerHTML = '<span class="small text-muted">JAN画像不可</span>';
+      }
+    });
+  };
+
+  const renderPagination = () => {
+    const total = previewRows.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (currentPage >= totalPages) currentPage = totalPages - 1;
+    const start = total === 0 ? 0 : currentPage * PAGE_SIZE + 1;
+    const end = Math.min(total, (currentPage + 1) * PAGE_SIZE);
+    pageInfo.textContent = `全${total}件 ${start}-${end}件`;
+
+    if (totalPages <= 1) {
+      pagination.innerHTML = '';
+      return;
+    }
+
+    const pageItem = (label, page, disabled, active) =>
+      `<li class="page-item${disabled ? ' disabled' : ''}${active ? ' active' : ''}">
+        <button type="button" class="page-link" data-page="${page}">${label}</button>
+      </li>`;
+
+    let html = pageItem('前へ', currentPage - 1, currentPage === 0, false);
+    for (let i = 0; i < totalPages; i++) {
+      html += pageItem(String(i + 1), i, false, i === currentPage);
+    }
+    html += pageItem('次へ', currentPage + 1, currentPage === totalPages - 1, false);
+    pagination.innerHTML = html;
+    pagination.querySelectorAll('button[data-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = Number(btn.dataset.page);
+        if (Number.isNaN(next) || next < 0 || next >= totalPages || next === currentPage) return;
+        currentPage = next;
+        renderTable();
+      });
+    });
+  };
+
+  const renderTable = () => {
+    const scopeType = scopeTypeEl?.value || 'ALL';
+    const startIndex = currentPage * PAGE_SIZE;
+    const rows = previewRows.slice(startIndex, startIndex + PAGE_SIZE);
+    if (!Array.isArray(rows) || rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="10" class="text-center text-muted">対象データがありません</td></tr>';
+      renderPagination();
+      return;
+    }
+    tbody.innerHTML = rows.map((r) => `
+      <tr>
+        ${scopeType === 'CATEGORY' ? `<td>${r.categoryName || ''}</td>` : ''}
+        ${scopeType === 'SHELF' ? `<td>${r.shelfNo || ''}</td>` : ''}
+        <td>${r.janCode || ''}</td>
+        <td><canvas class="preview-barcode" data-jan="${r.janCode || ''}" width="160" height="40"></canvas></td>
+        <td>${r.productName || ''}</td>
+        <td>${r.spec || ''}</td>
+        <td>${r.unit || ''}</td>
+        <td>${r.logicalQty ?? 0}</td>
+        <td></td>
+        <td></td>
+      </tr>
+    `).join('');
+
+    renderBarcodes();
+    renderPagination();
+  };
+
+  const fetchPreview = async () => {
+    const scopeType = scopeTypeEl?.value || 'ALL';
+    categoryHeader.classList.toggle('d-none', scopeType !== 'CATEGORY');
+    shelfHeader.classList.toggle('d-none', scopeType !== 'SHELF');
+    const params = new URLSearchParams();
+    params.set('scopeType', scopeType);
+    if (scopeType === 'CATEGORY') {
+      selectedCategoryIds().forEach((id) => params.append('categoryIds', id));
+    }
+    if (scopeType === 'SHELF') {
+      selectedShelfIds().forEach((id) => params.append('shelfIds', id));
+    }
+    const res = await fetch(`/stocktaking/preview?${params.toString()}`);
+    const rows = await res.json();
+    previewRows = Array.isArray(rows) ? rows : [];
+    currentPage = 0;
+    renderTable();
+  };
+
+  scopeTypeEl?.addEventListener('change', fetchPreview);
+  scopeTypeEl?.addEventListener('change', updateTypeFilterVisibility);
+  categoryFilterChecks.forEach((el) => el.addEventListener('change', fetchPreview));
+  shelfInitialFilterContainer.addEventListener('change', (e) => {
+    if (e.target && e.target.classList.contains('shelf-initial-check')) {
+      fetchPreview();
+    }
+  });
+  formEl?.addEventListener('submit', (e) => {
+    formEl.querySelectorAll('input[name="categoryIds"]').forEach((el) => el.remove());
+    formEl.querySelectorAll('input[name="shelfIds"]').forEach((el) => el.remove());
+    const scopeType = scopeTypeEl?.value || 'ALL';
+    if (scopeType === 'CATEGORY') {
+      selectedCategoryIds().forEach((id) => {
+        const hidden = document.createElement('input');
+        hidden.type = 'hidden';
+        hidden.name = 'categoryIds';
+        hidden.value = id;
+        formEl.appendChild(hidden);
+      });
+    }
+    if (scopeType === 'SHELF') {
+      selectedShelfIds().forEach((id) => {
+        const hidden = document.createElement('input');
+        hidden.type = 'hidden';
+        hidden.name = 'shelfIds';
+        hidden.value = id;
+        formEl.appendChild(hidden);
+      });
+    }
+  });
+  initShelfInitialFilters();
+  updateTypeFilterVisibility();
+  fetchPreview();
+</script>
+</body>
+</html>

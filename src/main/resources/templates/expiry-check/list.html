@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<script id="theme-init">(function(){try{var t=localStorage.getItem("ims-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<script defer th:src="@{/js/theme-toggle.js}"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>期限チェック</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">期限チェック</h1>
+    <a class="btn btn-outline-secondary" th:href="@{/dashboard}">ダッシュボード</a>
+  </div>
+
+  <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+  <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <form th:action="@{/expiry-check}" method="get" class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">有効期限（開始日）</label>
+          <input type="date" class="form-control" name="from" th:value="${from}">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">有効期限（終了日）</label>
+          <input type="date" class="form-control" name="to" th:value="${to}">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">商品指定（JAN or 商品名）</label>
+          <input type="text" class="form-control" name="keyword" th:value="${keyword}" placeholder="あいまい検索（部分一致）">
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary w-100">絞り込み</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="small mb-2">
+        <span class="badge rounded-pill me-2" style="background-color:#ffeef0; color:#1f2933;">ピンク</span>
+        <span class="me-3">期限切れ</span>
+        <span class="badge rounded-pill me-2" style="background-color:#fffbe8; color:#1f2933;">イエロー</span>
+        <span>6ヵ月未満</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-striped table-bordered align-middle mb-0">
+          <thead>
+          <tr>
+            <th>有効期限</th>
+            <th>JAN</th>
+            <th>商品名</th>
+            <th>入庫数</th>
+            <th>Status</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:if="${#lists.isEmpty(rows)}">
+            <td colspan="5" class="text-center text-muted">対象データはありません（済は表示除外）。</td>
+          </tr>
+          <tr th:each="r : ${rows}"
+              th:classappend="${r.expiryDate.isBefore(T(java.time.LocalDate).now())} ? ' table-danger' : (${!r.expiryDate.isAfter(T(java.time.LocalDate).now().plusDays(180))} ? ' table-warning' : '')">
+            <td th:text="${r.expiryDate}"></td>
+            <td th:text="${r.janCode}"></td>
+            <td th:text="${r.productName}"></td>
+            <td th:text="${r.inboundQty}"></td>
+            <td>
+              <form th:action="@{'/expiry-check/' + ${r.id} + '/check'}" method="post" class="mb-0">
+                <button type="submit"
+                        class="btn btn-sm btn-expiry-status"
+                        th:disabled="${r.status == '済'}"
+                        th:text="${r.status}">未</button>
+              </form>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

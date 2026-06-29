@@ -1,0 +1,3 @@
+﻿login_id,role,active,password_reset_required
+admin,ADMIN,true,false
+user,USER,true,false

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IMS 操作マニュアル（現場担当向け）</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+  <header class="page-hero p-4 mb-5">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <span class="badge bg-info-subtle text-info">現場担当マニュアル</span>
+        <h1 class="display-6 fw-bold mt-3">IMS 操作マニュアル（現場担当向け）</h1>
+        <p class="lead text-muted mb-4">入出庫や発注、履歴確認まで現場担当が日常業務で使う操作手順を分かりやすくまとめました。</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="/login" class="btn btn-outline-info btn-lg">戻る</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="row g-4">
+    <section class="col-12 col-md-6">
+      <div class="card page-panel p-4 h-100">
+        <h2 class="h5 section-title mb-3">対象者と目的</h2>
+        <ul class="mb-0">
+          <li>対象: 日常の入出庫・検索・発注を行う現場担当</li>
+          <li>目的: 日次業務を正しく、素早く実施する</li>
+        </ul>
+      </div>
+    </section>
+    <section class="col-12 col-md-6">
+      <div class="card page-panel p-4 h-100">
+        <h2 class="h5 section-title mb-3">ログイン</h2>
+        <ol class="mb-0">
+          <li><code>/login</code> を開きます。初期パスワードは <code>user/user0000</code> です。</li>
+          <li>ユーザーIDとパスワードを入力し、<strong>ログイン</strong> を押します。</li>
+          <li>3回連続失敗で10分ロックされます。</li>
+          <li>ログイン後、最新CSVが自動反映されます（運用設定がある場合）。</li>
+        </ol>
+      </div>
+    </section>
+    <section class="col-12">
+      <div class="card page-panel p-4">
+        <h2 class="h5 section-title mb-3">共通操作</h2>
+        <ul>
+          <li><code>ダッシュボード</code> ボタンでメニューへ戻れます。</li>
+          <li>右下テーマボタンでライト/ダークを切替できます。</li>
+        </ul>
+      </div>
+    </section>
+    <section class="col-12">
+      <div class="card page-panel p-4">
+        <h2 class="h5 section-title mb-3">商品一覧の使い方</h2>
+        <ul>
+          <li>画面: <code>/products</code></li>
+          <li>検索: <code>JANコード</code> / <code>商品名</code> の部分一致</li>
+          <li>ソート: <code>JANコード</code> <code>商品名</code> <code>実数</code></li>
+          <li>表示モード: <code>テーブル / リスト / グリッド</code>（自動保存）</li>
+          <li>コマンド: <code>全選択</code> <code>解除</code> <code>削除</code></li>
+        </ul>
+      </div>
+    </section>
+    <section class="col-12 col-lg-6">
+      <div class="card page-panel p-4 h-100">
+        <h2 class="h5 section-title mb-3">入出庫登録</h2>
+        <ul>
+          <li>画面: <code>/stock</code></li>
+          <li>区分: <code>入庫 / 出庫 / 調整</code></li>
+          <li><code>一括</code> / <code>単品</code> を切り替え</li>
+        </ul>
+        <div class="mt-3">
+          <h3 class="h6 mb-2">一括登録</h3>
+          <ol class="mb-0">
+            <li><code>一括</code> を選択します。</li>
+            <li>仕入先を選択し、<code>絞込</code> ボタンで対象商品を表示。</li>
+            <li>日付を確認し、数量を入力。</li>
+            <li><code>一括登録</code> を押します。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="col-12 col-lg-6">
+      <div class="card page-panel p-4 h-100">
+        <h2 class="h5 section-title mb-3">単品登録とルール</h2>
+        <ol class="mb-0">
+          <li><code>単品</code> を選択します。</li>
+          <li>JANコードを入力し、商品名と在庫を確認。</li>
+          <li>区分・数量・日付・理由・備考を入力して <code>登録</code> を押します。</li>
+        </ol>
+        <div class="mt-3">
+          <h3 class="h6 mb-2">数量のルール</h3>
+          <ul class="mb-0">
+            <li>入庫・出庫: 1以上の整数</li>
+            <li>調整: 整数（マイナス可）</li>
+            <li>在庫計算: 現在在庫 + 入庫/調整、現在在庫 - 出庫</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="col-12 col-lg-6">
+      <div class="card page-panel p-4 h-100">
+        <h2 class="h5 section-title mb-3">履歴操作</h2>
+        <ul>
+          <li>履歴一覧から <code>UNDO</code> が可能（当日のみ）</li>
+          <li>UNDO済み履歴は再UNDO不可</li>
+          <li><code>PDF出力</code> で表示日付の履歴を出力</li>
+          <li>履歴削除は在庫数を巻き戻さない</li>
+        </ul>
+      </div>
+    </section>
+    <section class="col-12 col-lg-6">
+      <div class="card page-panel p-4 h-100">
+        <h2 class="h5 section-title mb-3">発注</h2>
+        <ul>
+          <li>作成: <code>/orders/new</code></li>
+          <li>一覧確認: <code>/orders</code></li>
+          <li>帳票出力: <code>/orders/{id}/pdf</code></li>
+          <li>発注一覧ステータスはクリックで <code>発注済</code> に更新</li>
+        </ul>
+      </div>
+    </section>
+    <section class="col-12">
+      <div class="card page-panel p-4">
+        <h2 class="h5 section-title mb-3">棚卸（作業表作成）</h2>
+        <ul>
+          <li>画面: <code>/stocktaking</code></li>
+          <li>タイプ: <code>ALL</code> / <code>カテゴリ</code> / <code>棚番</code></li>
+          <li>絞り込み: カテゴリ / 棚番</li>
+          <li>コマンド: <code>PDF印刷</code> / <code>CSV出力</code></li>
+          <li>棚卸結果入力は実数を直接入力し、差異 = 実数 - 論理</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="text-muted small mt-5">Source: docs/manual-operator.md</footer>
+</div>
+<script src="/js/theme-toggle.js"></script>
+</body>
+</html>

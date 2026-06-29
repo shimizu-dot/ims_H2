@@ -1,0 +1,1005 @@
+2026-05-11 01:49:42.926 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-11 01:49:43.025 INFO  [restartedMain] com.example.IMS.ImsApplication - Starting ImsApplication using Java 21.0.11 with PID 3200 (C:\Projects\ims_new\target\classes started by h4miz in C:\Projects\ims_new)
+2026-05-11 01:49:43.027 INFO  [restartedMain] com.example.IMS.ImsApplication - No active profile set, falling back to 1 default profile: "default"
+2026-05-11 01:49:43.116 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-05-11 01:49:43.122 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-05-11 01:49:44.867 INFO  [restartedMain] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-11 01:49:45.060 INFO  [restartedMain] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 168 ms. Found 19 JPA repository interfaces.
+2026-05-11 01:49:47.076 INFO  [restartedMain] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-11 01:49:47.111 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-11 01:49:47.116 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-11 01:49:47.118 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.54]
+2026-05-11 01:49:47.233 INFO  [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-11 01:49:47.237 INFO  [restartedMain] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4111 ms
+2026-05-11 01:49:48.006 INFO  [restartedMain] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-11 01:49:48.068 INFO  [restartedMain] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.49.Final
+2026-05-11 01:49:48.107 INFO  [restartedMain] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-05-11 01:49:48.473 INFO  [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-11 01:49:48.509 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-11 01:49:48.694 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:imsdb user=SA
+2026-05-11 01:49:48.700 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-11 01:49:48.785 INFO  [restartedMain] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-11 01:49:50.873 INFO  [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-11 01:49:51.044 INFO  [restartedMain] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-11 01:49:56.377 INFO  [restartedMain] o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:imsdb'
+2026-05-11 01:49:56.611 INFO  [restartedMain] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-05-11 01:49:56.658 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-11 01:49:56.689 INFO  [restartedMain] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-11 01:49:56.708 INFO  [restartedMain] com.example.IMS.ImsApplication - Started ImsApplication in 14.801 seconds (process running for 15.51)
+2026-05-11 01:49:56.729 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.run(..) args=[[Ljava.lang.String;@36c9d79f]
+2026-05-11 01:49:56.949 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.run(..) elapsedMs=218
+2026-05-11 01:49:56.952 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.run(..) return=null
+2026-05-11 01:49:56.959 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.run(..) args=[[Ljava.lang.String;@36c9d79f]
+2026-05-11 01:49:56.989 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.run(..) elapsedMs=29
+2026-05-11 01:49:56.990 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.run(..) return=null
+2026-05-11 01:49:56.990 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.run(..) args=[[Ljava.lang.String;@36c9d79f]
+2026-05-11 01:49:56.996 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.run(..) elapsedMs=5
+2026-05-11 01:49:56.997 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.run(..) return=null
+2026-05-11 01:49:57.043 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.run(..) args=[[Ljava.lang.String;@36c9d79f]
+2026-05-11 01:49:57.045 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.run(..) elapsedMs=1
+2026-05-11 01:49:57.045 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.run(..) return=null
+2026-05-11 01:49:57.045 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.run(..) args=[[Ljava.lang.String;@36c9d79f]
+2026-05-11 01:49:57.047 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.run(..) elapsedMs=1
+2026-05-11 01:49:57.048 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.run(..) return=null
+2026-05-11 01:49:57.268 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AppDataLifecycleService.importUsersOnStartup() args=[]
+2026-05-11 01:49:57.269 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.importUsersFromDefaultExportFile(..) args=[true]
+2026-05-11 01:49:57.271 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.deleteAllForImport() args=[]
+2026-05-11 01:49:57.302 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.deleteAllForImport() elapsedMs=29
+2026-05-11 01:49:57.302 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.deleteAllForImport() return=null
+2026-05-11 01:49:57.304 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[users]]
+2026-05-11 01:49:57.308 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=3
+2026-05-11 01:49:57.308 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 01:49:57.388 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.importUsersCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@77c6bd00]
+2026-05-11 01:49:57.408 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.importUsersCsv(..) elapsedMs=20
+2026-05-11 01:49:57.409 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.importUsersCsv(..) return=2
+2026-05-11 01:49:57.413 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.recordAudit(..) args=[com.example.IMS.entity.AuditLog@40404652]
+2026-05-11 01:49:57.440 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.recordAudit(..) elapsedMs=26
+2026-05-11 01:49:57.441 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.recordAudit(..) return=null
+2026-05-11 01:49:57.443 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.importUsersFromDefaultExportFile(..) elapsedMs=173
+2026-05-11 01:49:57.443 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.importUsersFromDefaultExportFile(..) return=null
+2026-05-11 01:49:57.443 INFO  [restartedMain] c.e.I.s.AppDataLifecycleService - Startup users import finished from users-export.csv
+2026-05-11 01:49:57.443 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AppDataLifecycleService.importUsersOnStartup() elapsedMs=174
+2026-05-11 01:49:57.443 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AppDataLifecycleService.importUsersOnStartup() return=null
+2026-05-11 01:49:57.443 INFO  [restartedMain] c.e.IMS.config.H2SnapshotManager - H2 snapshot restored: C:\Projects\ims_new\data\tmp\h2-backup.sql
+2026-05-11 01:50:10.784 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-11 01:50:10.787 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-11 01:50:10.792 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-05-11 01:50:55.496 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuthService.isLocked(..) args=[admin]
+2026-05-11 01:50:55.497 INFO  [http-nio-8080-exec-6] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuthService.isLocked(..) elapsedMs=0
+2026-05-11 01:50:55.498 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuthService.isLocked(..) return=false
+2026-05-11 01:50:55.498 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuthService.authenticate(..) args=[com.example.IMS.form.LoginForm@53169e98]
+2026-05-11 01:50:55.533 INFO  [http-nio-8080-exec-6] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuthService.authenticate(..) elapsedMs=33
+2026-05-11 01:50:55.533 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuthService.authenticate(..) return=Optional.empty
+2026-05-11 01:51:04.038 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuthService.isLocked(..) args=[admin]
+2026-05-11 01:51:04.040 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuthService.isLocked(..) elapsedMs=0
+2026-05-11 01:51:04.041 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuthService.isLocked(..) return=false
+2026-05-11 01:51:04.041 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuthService.authenticate(..) args=[com.example.IMS.form.LoginForm@34f802e9]
+2026-05-11 01:51:04.051 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuthService.authenticate(..) elapsedMs=9
+2026-05-11 01:51:04.051 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuthService.authenticate(..) return=Optional[ADMIN]
+2026-05-11 01:51:04.053 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AppDataLifecycleService.importAllAfterLogin() args=[]
+2026-05-11 01:51:04.054 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.importFromDefaultExportFiles(..) args=[[suppliers, categories, shelves, units, products, users], true]
+2026-05-11 01:51:04.066 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.deleteAllForImport() args=[]
+2026-05-11 01:51:04.096 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.deleteAllForImport() elapsedMs=28
+2026-05-11 01:51:04.099 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.deleteAllForImport() return=null
+2026-05-11 01:51:04.127 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.deleteAllForImport() args=[]
+2026-05-11 01:51:04.141 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.deleteAllForImport() elapsedMs=13
+2026-05-11 01:51:04.142 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.deleteAllForImport() return=null
+2026-05-11 01:51:04.154 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.deleteAllForImport() args=[]
+2026-05-11 01:51:04.174 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.deleteAllForImport() elapsedMs=20
+2026-05-11 01:51:04.175 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.deleteAllForImport() return=null
+2026-05-11 01:51:04.200 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.deleteAllForImport() args=[]
+2026-05-11 01:51:04.214 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.deleteAllForImport() elapsedMs=13
+2026-05-11 01:51:04.216 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.deleteAllForImport() return=null
+2026-05-11 01:51:04.228 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.deleteAllForImport() args=[]
+2026-05-11 01:51:04.291 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.deleteAllForImport() elapsedMs=63
+2026-05-11 01:51:04.292 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.deleteAllForImport() return=null
+2026-05-11 01:51:04.334 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.deleteAllForImport() args=[]
+2026-05-11 01:51:04.341 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.deleteAllForImport() elapsedMs=7
+2026-05-11 01:51:04.342 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.deleteAllForImport() return=null
+2026-05-11 01:51:04.347 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[suppliers, categories, shelves, units, products, users]]
+2026-05-11 01:51:04.358 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=10
+2026-05-11 01:51:04.358 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 01:51:04.363 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@57ff0a70]
+2026-05-11 01:51:04.419 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.importCsv(..) elapsedMs=55
+2026-05-11 01:51:04.419 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.importCsv(..) return=11
+2026-05-11 01:51:04.424 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@245bacde]
+2026-05-11 01:51:04.452 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.importCsv(..) elapsedMs=26
+2026-05-11 01:51:04.452 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.importCsv(..) return=9
+2026-05-11 01:51:04.454 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@16e95e97]
+2026-05-11 01:51:04.629 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.importCsv(..) elapsedMs=173
+2026-05-11 01:51:04.630 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.importCsv(..) return=30
+2026-05-11 01:51:04.633 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@3248cb48]
+2026-05-11 01:51:04.669 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.importCsv(..) elapsedMs=35
+2026-05-11 01:51:04.669 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.importCsv(..) return=14
+2026-05-11 01:51:04.677 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.importUsersCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@7c93cc63]
+2026-05-11 01:51:04.691 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.importUsersCsv(..) elapsedMs=12
+2026-05-11 01:51:04.691 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.importUsersCsv(..) return=2
+2026-05-11 01:51:04.693 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.recordAudit(..) args=[com.example.IMS.entity.AuditLog@61951a4f]
+2026-05-11 01:51:04.697 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.recordAudit(..) elapsedMs=3
+2026-05-11 01:51:04.697 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.recordAudit(..) return=null
+2026-05-11 01:51:04.702 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@573a6d6f]
+2026-05-11 01:51:04.707 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[products]]
+2026-05-11 01:51:04.713 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=5
+2026-05-11 01:51:04.714 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 01:51:07.019 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.importCsv(..) elapsedMs=2315
+2026-05-11 01:51:07.026 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.importCsv(..) return=30
+2026-05-11 01:51:07.032 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.importFromDefaultExportFiles(..) elapsedMs=2976
+2026-05-11 01:51:07.035 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.importFromDefaultExportFiles(..) return=null
+2026-05-11 01:51:07.037 INFO  [http-nio-8080-exec-9] c.e.I.s.AppDataLifecycleService - Post-login full CSV import finished
+2026-05-11 01:51:07.040 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AppDataLifecycleService.importAllAfterLogin() elapsedMs=2986
+2026-05-11 01:51:07.041 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AppDataLifecycleService.importAllAfterLogin() return=null
+2026-05-11 01:51:07.079 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 01:51:07.095 INFO  [http-nio-8080-exec-10] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=13
+2026-05-11 01:51:07.096 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 01:52:15.693 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.hasAnyDataByTargets(..) args=[[products, suppliers, categories, units, shelves]]
+2026-05-11 01:52:15.707 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.hasAnyData() args=[]
+2026-05-11 01:52:15.793 INFO  [http-nio-8080-exec-8] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.hasAnyData() elapsedMs=70
+2026-05-11 01:52:15.794 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.hasAnyData() return=true
+2026-05-11 01:52:15.798 INFO  [http-nio-8080-exec-8] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.hasAnyDataByTargets(..) elapsedMs=100
+2026-05-11 01:52:15.800 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.hasAnyDataByTargets(..) return=true
+2026-05-11 01:52:17.970 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.hasAnyDataByTargets(..) args=[[products, suppliers, categories, units, shelves]]
+2026-05-11 01:52:17.972 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.hasAnyData() args=[]
+2026-05-11 01:52:17.976 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.hasAnyData() elapsedMs=3
+2026-05-11 01:52:17.977 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.hasAnyData() return=true
+2026-05-11 01:52:17.978 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.hasAnyDataByTargets(..) elapsedMs=6
+2026-05-11 01:52:17.978 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.hasAnyDataByTargets(..) return=true
+2026-05-11 01:52:17.979 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.clearByTargets(..) args=[[products, suppliers, categories, units, shelves]]
+2026-05-11 01:52:17.980 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.deleteAllForImport() args=[]
+2026-05-11 01:52:18.059 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.deleteAllForImport() elapsedMs=77
+2026-05-11 01:52:18.059 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.deleteAllForImport() return=null
+2026-05-11 01:52:18.124 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.deleteAllForImport() args=[]
+2026-05-11 01:52:18.139 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.deleteAllForImport() elapsedMs=13
+2026-05-11 01:52:18.141 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.deleteAllForImport() return=null
+2026-05-11 01:52:18.152 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.deleteAllForImport() args=[]
+2026-05-11 01:52:18.159 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.deleteAllForImport() elapsedMs=5
+2026-05-11 01:52:18.159 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.deleteAllForImport() return=null
+2026-05-11 01:52:18.165 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.deleteAllForImport() args=[]
+2026-05-11 01:52:18.173 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.deleteAllForImport() elapsedMs=7
+2026-05-11 01:52:18.173 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.deleteAllForImport() return=null
+2026-05-11 01:52:18.180 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.deleteAllForImport() args=[]
+2026-05-11 01:52:18.190 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.deleteAllForImport() elapsedMs=10
+2026-05-11 01:52:18.191 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.deleteAllForImport() return=null
+2026-05-11 01:52:18.215 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[products, suppliers, categories, units, shelves]]
+2026-05-11 01:52:18.235 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=17
+2026-05-11 01:52:18.235 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 01:52:18.235 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.clearByTargets(..) elapsedMs=256
+2026-05-11 01:52:18.235 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.clearByTargets(..) return=null
+2026-05-11 01:52:18.236 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.importByTargets(..) args=[[products, suppliers, categories, units, shelves], {suppliers=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@44b0d7e6, categories=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@62c1c5a1, units=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@552a316e, users=null, shelves=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@7f04d915, products=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@3dc92ef4}]
+2026-05-11 01:52:18.240 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.importCsv(..) args=[org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@44b0d7e6]
+2026-05-11 01:52:18.246 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.importCsv(..) elapsedMs=6
+2026-05-11 01:52:18.248 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.importCsv(..) return=0
+2026-05-11 01:52:18.249 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.importCsv(..) args=[org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@62c1c5a1]
+2026-05-11 01:52:18.251 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.importCsv(..) elapsedMs=1
+2026-05-11 01:52:18.251 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.importCsv(..) return=0
+2026-05-11 01:52:18.253 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.importCsv(..) args=[org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@7f04d915]
+2026-05-11 01:52:18.255 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.importCsv(..) elapsedMs=1
+2026-05-11 01:52:18.255 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.importCsv(..) return=0
+2026-05-11 01:52:18.256 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.importCsv(..) args=[org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@552a316e]
+2026-05-11 01:52:18.258 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.importCsv(..) elapsedMs=1
+2026-05-11 01:52:18.258 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.importCsv(..) return=0
+2026-05-11 01:52:18.260 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.importCsv(..) args=[org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@3dc92ef4]
+2026-05-11 01:52:18.268 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[products]]
+2026-05-11 01:52:18.273 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=3
+2026-05-11 01:52:18.274 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 01:52:18.277 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.recordFailure(..) args=[PRODUCT_IMPORT_FAILED, products, null, 商品インポートの前に、仕入先マスタを先にインポートしてください]
+2026-05-11 01:52:18.312 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.recordFailure(..) elapsedMs=29
+2026-05-11 01:52:18.314 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.recordFailure(..) return=null
+2026-05-11 01:52:18.318 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.importCsv(..) elapsedMs=56
+2026-05-11 01:52:18.320 ERROR [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-ERROR] method=ProductService.importCsv(..) message=商品インポートの前に、仕入先マスタを先にインポートしてください
+java.lang.IllegalArgumentException: 商品インポートの前に、仕入先マスタを先にインポートしてください
+	at com.example.IMS.service.ProductService.validateMasterDataForProductImport(ProductService.java:459)
+	at com.example.IMS.service.ProductService.importCsv(ProductService.java:275)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.example.IMS.aop.PerformanceAspect.measureExecutionTime(PerformanceAspect.java:19)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:649)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:631)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.adapter.AfterReturningAdviceInterceptor.invoke(AfterReturningAdviceInterceptor.java:57)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.example.IMS.service.ProductService$$SpringCGLIB$$0.importCsv(<generated>)
+	at com.example.IMS.service.CsvService.importProducts(CsvService.java:53)
+	at com.example.IMS.service.CsvService.importByTargets(CsvService.java:87)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.example.IMS.aop.PerformanceAspect.measureExecutionTime(PerformanceAspect.java:19)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:649)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:631)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.adapter.AfterReturningAdviceInterceptor.invoke(AfterReturningAdviceInterceptor.java:57)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.example.IMS.service.CsvService$$SpringCGLIB$$0.importByTargets(<generated>)
+	at com.example.IMS.controller.CsvController.importBulk(CsvController.java:208)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1797)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-11 01:52:18.338 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.importByTargets(..) elapsedMs=100
+2026-05-11 01:52:18.338 ERROR [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-ERROR] method=CsvService.importByTargets(..) message=商品インポートの前に、仕入先マスタを先にインポートしてください
+java.lang.IllegalArgumentException: 商品インポートの前に、仕入先マスタを先にインポートしてください
+	at com.example.IMS.service.ProductService.validateMasterDataForProductImport(ProductService.java:459)
+	at com.example.IMS.service.ProductService.importCsv(ProductService.java:275)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.example.IMS.aop.PerformanceAspect.measureExecutionTime(PerformanceAspect.java:19)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:649)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:631)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.adapter.AfterReturningAdviceInterceptor.invoke(AfterReturningAdviceInterceptor.java:57)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.example.IMS.service.ProductService$$SpringCGLIB$$0.importCsv(<generated>)
+	at com.example.IMS.service.CsvService.importProducts(CsvService.java:53)
+	at com.example.IMS.service.CsvService.importByTargets(CsvService.java:87)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.aop.aspectj.MethodInvocationProceedingJoinPoint.proceed(MethodInvocationProceedingJoinPoint.java:89)
+	at com.example.IMS.aop.PerformanceAspect.measureExecutionTime(PerformanceAspect.java:19)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethodWithGivenArgs(AbstractAspectJAdvice.java:649)
+	at org.springframework.aop.aspectj.AbstractAspectJAdvice.invokeAdviceMethod(AbstractAspectJAdvice.java:631)
+	at org.springframework.aop.aspectj.AspectJAroundAdvice.invoke(AspectJAroundAdvice.java:71)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.aspectj.AspectJAfterThrowingAdvice.invoke(AspectJAfterThrowingAdvice.java:64)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.adapter.AfterReturningAdviceInterceptor.invoke(AfterReturningAdviceInterceptor.java:57)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.adapter.MethodBeforeAdviceInterceptor.invoke(MethodBeforeAdviceInterceptor.java:58)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.interceptor.ExposeInvocationInterceptor.invoke(ExposeInvocationInterceptor.java:97)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.example.IMS.service.CsvService$$SpringCGLIB$$0.importByTargets(<generated>)
+	at com.example.IMS.controller.CsvController.importBulk(CsvController.java:208)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1797)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2026-05-11 01:52:22.632 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 01:52:22.657 INFO  [http-nio-8080-exec-3] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=23
+2026-05-11 01:52:22.658 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 01:52:26.317 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=StockService.productsBySupplier(..) args=[null]
+2026-05-11 01:52:26.319 INFO  [http-nio-8080-exec-7] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=StockService.productsBySupplier(..) elapsedMs=0
+2026-05-11 01:52:26.319 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=StockService.productsBySupplier(..) return=[]
+2026-05-11 01:52:26.320 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=StockService.historyPageByDate(..) args=[2026-05-11, 0, 20]
+2026-05-11 01:52:26.360 INFO  [http-nio-8080-exec-7] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=StockService.historyPageByDate(..) elapsedMs=39
+2026-05-11 01:52:26.361 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=StockService.historyPageByDate(..) return=Page 1 of 0 containing UNKNOWN instances
+2026-05-11 01:52:30.119 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.findPage(..) args=[Page request [number: 0, size 10, sort: UNSORTED], p.jan_code, ASC]
+2026-05-11 01:52:30.251 INFO  [http-nio-8080-exec-10] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.findPage(..) elapsedMs=129
+2026-05-11 01:52:30.252 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.findPage(..) return=Page 1 of 0 containing UNKNOWN instances
+2026-05-11 01:52:34.311 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 01:52:34.323 INFO  [http-nio-8080-exec-3] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=9
+2026-05-11 01:52:34.327 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 01:53:14.568 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.hasAnyDataByTargets(..) args=[[products, suppliers, categories, units, shelves]]
+2026-05-11 01:53:14.570 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.hasAnyData() args=[]
+2026-05-11 01:53:14.576 INFO  [http-nio-8080-exec-10] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.hasAnyData() elapsedMs=5
+2026-05-11 01:53:14.576 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.hasAnyData() return=false
+2026-05-11 01:53:14.580 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.hasAnyData() args=[]
+2026-05-11 01:53:14.585 INFO  [http-nio-8080-exec-10] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.hasAnyData() elapsedMs=4
+2026-05-11 01:53:14.585 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.hasAnyData() return=false
+2026-05-11 01:53:14.585 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.hasAnyData() args=[]
+2026-05-11 01:53:14.588 INFO  [http-nio-8080-exec-10] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.hasAnyData() elapsedMs=1
+2026-05-11 01:53:14.588 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.hasAnyData() return=false
+2026-05-11 01:53:14.588 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.hasAnyData() args=[]
+2026-05-11 01:53:14.590 INFO  [http-nio-8080-exec-10] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.hasAnyData() elapsedMs=1
+2026-05-11 01:53:14.590 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.hasAnyData() return=false
+2026-05-11 01:53:14.590 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.hasAnyData() args=[]
+2026-05-11 01:53:14.593 INFO  [http-nio-8080-exec-10] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.hasAnyData() elapsedMs=2
+2026-05-11 01:53:14.594 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.hasAnyData() return=false
+2026-05-11 01:53:14.597 INFO  [http-nio-8080-exec-10] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.hasAnyDataByTargets(..) elapsedMs=28
+2026-05-11 01:53:14.597 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.hasAnyDataByTargets(..) return=false
+2026-05-11 01:53:14.669 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.hasAnyDataByTargets(..) args=[[products, suppliers, categories, units, shelves]]
+2026-05-11 01:53:14.670 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.hasAnyData() args=[]
+2026-05-11 01:53:14.673 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.hasAnyData() elapsedMs=2
+2026-05-11 01:53:14.674 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.hasAnyData() return=false
+2026-05-11 01:53:14.675 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.hasAnyData() args=[]
+2026-05-11 01:53:14.677 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.hasAnyData() elapsedMs=2
+2026-05-11 01:53:14.680 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.hasAnyData() return=false
+2026-05-11 01:53:14.680 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.hasAnyData() args=[]
+2026-05-11 01:53:14.682 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.hasAnyData() elapsedMs=2
+2026-05-11 01:53:14.682 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.hasAnyData() return=false
+2026-05-11 01:53:14.682 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.hasAnyData() args=[]
+2026-05-11 01:53:14.684 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.hasAnyData() elapsedMs=1
+2026-05-11 01:53:14.684 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.hasAnyData() return=false
+2026-05-11 01:53:14.685 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.hasAnyData() args=[]
+2026-05-11 01:53:14.687 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.hasAnyData() elapsedMs=1
+2026-05-11 01:53:14.687 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.hasAnyData() return=false
+2026-05-11 01:53:14.687 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.hasAnyDataByTargets(..) elapsedMs=17
+2026-05-11 01:53:14.687 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.hasAnyDataByTargets(..) return=false
+2026-05-11 01:53:14.687 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.importByTargets(..) args=[[products, suppliers, categories, units, shelves], {suppliers=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@20a03256, categories=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@599046c0, units=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@45066974, users=null, shelves=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@69fa78be, products=org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@48e9c555}]
+2026-05-11 01:53:14.688 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.importCsv(..) args=[org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@20a03256]
+2026-05-11 01:53:14.746 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.importCsv(..) elapsedMs=57
+2026-05-11 01:53:14.747 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.importCsv(..) return=11
+2026-05-11 01:53:14.750 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.importCsv(..) args=[org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@599046c0]
+2026-05-11 01:53:14.778 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.importCsv(..) elapsedMs=26
+2026-05-11 01:53:14.780 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.importCsv(..) return=9
+2026-05-11 01:53:14.783 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.importCsv(..) args=[org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@69fa78be]
+2026-05-11 01:53:14.969 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.importCsv(..) elapsedMs=185
+2026-05-11 01:53:14.970 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.importCsv(..) return=30
+2026-05-11 01:53:14.973 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.importCsv(..) args=[org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@45066974]
+2026-05-11 01:53:14.994 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.importCsv(..) elapsedMs=20
+2026-05-11 01:53:14.996 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.importCsv(..) return=14
+2026-05-11 01:53:14.998 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.importCsv(..) args=[org.springframework.web.multipart.support.StandardMultipartHttpServletRequest$StandardMultipartFile@48e9c555]
+2026-05-11 01:53:15.001 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[products]]
+2026-05-11 01:53:15.014 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=8
+2026-05-11 01:53:15.017 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 01:53:16.089 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.importCsv(..) elapsedMs=1090
+2026-05-11 01:53:16.090 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.importCsv(..) return=30
+2026-05-11 01:53:16.097 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.importByTargets(..) elapsedMs=1409
+2026-05-11 01:53:16.098 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.importByTargets(..) return=null
+2026-05-11 01:53:17.960 INFO  [http-nio-8080-exec-4] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 01:53:17.971 INFO  [http-nio-8080-exec-4] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=7
+2026-05-11 01:53:17.973 INFO  [http-nio-8080-exec-4] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 01:53:22.082 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 01:53:22.090 INFO  [http-nio-8080-exec-8] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=7
+2026-05-11 01:53:22.091 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 01:53:22.091 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=H2BackupService.exportFull() args=[]
+2026-05-11 01:53:22.155 INFO  [http-nio-8080-exec-8] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=H2BackupService.exportFull() elapsedMs=63
+2026-05-11 01:53:22.157 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=H2BackupService.exportFull() return=./data/tmp/ims-full-export.sql.zip
+2026-05-11 01:53:22.169 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 01:53:22.179 INFO  [http-nio-8080-exec-10] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=6
+2026-05-11 01:53:22.180 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 01:53:25.720 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=StockService.productsBySupplier(..) args=[null]
+2026-05-11 01:53:25.721 INFO  [http-nio-8080-exec-3] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=StockService.productsBySupplier(..) elapsedMs=0
+2026-05-11 01:53:25.721 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=StockService.productsBySupplier(..) return=[]
+2026-05-11 01:53:25.721 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=StockService.historyPageByDate(..) args=[2026-05-11, 0, 20]
+2026-05-11 01:53:25.731 INFO  [http-nio-8080-exec-3] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=StockService.historyPageByDate(..) elapsedMs=9
+2026-05-11 01:53:25.732 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=StockService.historyPageByDate(..) return=Page 1 of 0 containing UNKNOWN instances
+2026-05-11 01:53:28.924 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 01:53:28.933 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=7
+2026-05-11 01:53:28.933 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 01:53:32.267 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.findPage(..) args=[Page request [number: 0, size 10, sort: UNSORTED], p.jan_code, ASC]
+2026-05-11 01:53:32.298 INFO  [http-nio-8080-exec-6] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.findPage(..) elapsedMs=29
+2026-05-11 01:53:32.298 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.findPage(..) return=Page 1 of 3 containing com.example.IMS.model.ProductListRow instances
+2026-05-11 01:53:42.567 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 01:53:42.579 INFO  [http-nio-8080-exec-3] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=10
+2026-05-11 01:53:42.581 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 01:54:25.373 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.findPage(..) args=[Page request [number: 0, size 10, sort: UNSORTED], p.jan_code, ASC]
+2026-05-11 01:54:25.386 INFO  [http-nio-8080-exec-8] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.findPage(..) elapsedMs=10
+2026-05-11 01:54:25.387 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.findPage(..) return=Page 1 of 3 containing com.example.IMS.model.ProductListRow instances
+2026-05-11 01:54:40.205 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=StockService.productsBySupplier(..) args=[null]
+2026-05-11 01:54:40.206 INFO  [http-nio-8080-exec-6] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=StockService.productsBySupplier(..) elapsedMs=0
+2026-05-11 01:54:40.206 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=StockService.productsBySupplier(..) return=[]
+2026-05-11 01:54:40.206 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=StockService.historyPageByDate(..) args=[2026-05-11, 0, 20]
+2026-05-11 01:54:40.214 INFO  [http-nio-8080-exec-6] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=StockService.historyPageByDate(..) elapsedMs=8
+2026-05-11 01:54:40.214 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=StockService.historyPageByDate(..) return=Page 1 of 0 containing UNKNOWN instances
+2026-05-11 01:54:52.471 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=StockService.productsBySupplier(..) args=[null]
+2026-05-11 01:54:52.472 INFO  [http-nio-8080-exec-7] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=StockService.productsBySupplier(..) elapsedMs=0
+2026-05-11 01:54:52.473 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=StockService.productsBySupplier(..) return=[]
+2026-05-11 01:54:52.473 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=StockService.historyPageByDate(..) args=[2026-05-11, 0, 20]
+2026-05-11 01:54:52.479 INFO  [http-nio-8080-exec-7] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=StockService.historyPageByDate(..) elapsedMs=6
+2026-05-11 01:54:52.480 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=StockService.historyPageByDate(..) return=Page 1 of 0 containing UNKNOWN instances
+2026-05-11 01:55:14.028 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 01:55:14.036 INFO  [http-nio-8080-exec-8] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=8
+2026-05-11 01:55:14.037 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 01:55:25.193 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=StocktakeService.previewRows(..) args=[ALL, null, null]
+2026-05-11 01:55:25.472 INFO  [http-nio-8080-exec-7] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=StocktakeService.previewRows(..) elapsedMs=269
+2026-05-11 01:55:25.474 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=StocktakeService.previewRows(..) return=[StocktakeLineRow[productId=25, shelfLocationId=5, shelfNo=A05, categoryName=おむつ, janCode=4512087365940, productName=洗濯ネット角型　細目メッシュ, spec=10枚/パック, unit=枚, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=290.00], StocktakeLineRow[productId=18, shelfLocationId=8, shelfNo=A08, categoryName=おむつ, janCode=4516739082517, productName=カラーペン12色セット 水性 速乾インク, spec=12箱/パック, unit=箱, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=520.00], StocktakeLineRow[productId=11, shelfLocationId=1, shelfNo=A01, categoryName=おむつ, janCode=4519827603418, productName=フェイスタオル2枚組 綿100% 吸水速乾, spec=10組/セット, unit=組, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=690.00], StocktakeLineRow[productId=29, shelfLocationId=9, shelfNo=A09, categoryName=おむつ, janCode=4529876413058, productName=ケーブル収納ポーチ　撥水 小物整理, spec=24個/セット, unit=個, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=720.00], StocktakeLineRow[productId=15, shelfLocationId=5, shelfNo=A05, categoryName=おむつ, janCode=4562109843176, productName=スマホスタンド角度調整　折りたたみ式, spec=6個/ケース, unit=個, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=540.00], StocktakeLineRow[productId=2, shelfLocationId=2, shelfNo=A02, categoryName=おむつ, janCode=4572196384017, productName=耐熱ガラス保存容器M 電子レンジ対応 650ml, spec=6個/ケース, unit=個, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=1180.00], StocktakeLineRow[productId=9, shelfLocationId=9, shelfNo=A09, categoryName=おむつ, janCode=4576102389472, productName=USB-C充電ケーブル1m　急速充電 60W対応, spec=10本/箱, unit=本, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=390.00], StocktakeLineRow[productId=19, shelfLocationId=9, shelfNo=A09, categoryName=おむつ, janCode=4578901264370, productName=防水メモ帳A6 アウトドア対応, spec=20冊/ケース, unit=冊, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=340.00], StocktakeLineRow[productId=17, shelfLocationId=7, shelfNo=A07, categoryName=おむつ, janCode=4902256731840, productName=スティックコーヒー100本　無糖インスタント, spec=6セット/箱, unit=箱, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=1420.00], StocktakeLineRow[productId=26, shelfLocationId=6, shelfNo=A06, categoryName=おむつ, janCode=4905691284730, productName=シャンプー詰替大容量　ノンシリコン 900ml, spec=12袋/ケース, unit=袋, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=860.00], StocktakeLineRow[productId=30, shelfLocationId=10, shelfNo=A10, categoryName=おむつ, janCode=4907045812369, productName=ラベルシールA4 24面 プリンタ対応 20枚, spec=20冊/パック, unit=冊, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=430.00], StocktakeLineRow[productId=1, shelfLocationId=1, shelfNo=A01, categoryName=おむつ, janCode=4907314829051, productName=プレミアム緑茶ティーバッグ　国産茶葉 20包, spec=12パック/箱, unit=個, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=512.00], StocktakeLineRow[productId=23, shelfLocationId=3, shelfNo=A03, categoryName=おむつ, janCode=4908471623098, productName=A4コピー用紙500枚 白色度90% 1冊, spec=20冊/パック, unit=冊, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=680.00], StocktakeLineRow[productId=7, shelfLocationId=7, shelfNo=A07, categoryName=おむつ, janCode=4909032764185, productName=キッチンペーパー8ロール 2枚重ね 吸水強化, spec=10袋/ケース, unit=袋, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=780.00], StocktakeLineRow[productId=3, shelfLocationId=3, shelfNo=A03, categoryName=おむつ, janCode=4983051176249, productName=ワイヤレスマウス静音 2.4GHz USBレシーバー, spec=6個/ケース, unit=個, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=1680.00], StocktakeLineRow[productId=16, shelfLocationId=6, shelfNo=A06, categoryName=おむつ, janCode=4984726013598, productName=フロアモップ替えシート ドライ 40枚入, spec=20袋/ケース, unit=袋, logicalQty=0, actualQty=null, diffQty=null, categoryId=1, sellingPrice=430.00], StocktakeLineRow[productId=4, shelfLocationId=4, shelfNo=A04, categoryName=その他, janCode=4510063928173, productName=デスクノートB5方眼　80ページ 5mm方眼, spec=20冊/パック, unit=冊, logicalQty=0, actualQty=null, diffQty=null, categoryId=2, sellingPrice=260.00], StocktakeLineRow[productId=6, shelfLocationId=6, shelfNo=A06, categoryName=その他, janCode=4567339081246, productName=LED電球60W相当 昼白色 E26口金, spec=10個/箱, unit=個, logicalQty=0, actualQty=null, diffQty=null, categoryId=2, sellingPrice=620.00], StocktakeLineRow[productId=5, shelfLocationId=5, shelfNo=A05, categoryName=その他, janCode=4901827645532, productName=ハンドソープシトラス 泡タイプ 500ml, spec=12本/ケース, unit=本, logicalQty=0, actualQty=null, diffQty=null, categoryId=2, sellingPrice=420.00], StocktakeLineRow[productId=8, shelfLocationId=8, shelfNo=A08, categoryName=第1類, janCode=4528173049650, productName=ステンレスボトル500ml 保温保冷 ワンタッチ, spec=12本/箱, unit=本, logicalQty=0, actualQty=null, diffQty=null, categoryId=3, sellingPrice=1480.00], StocktakeLineRow[productId=27, shelfLocationId=7, shelfNo=A07, categoryName=第1類, janCode=4573012649857, productName=メラミンスポンジ30個　カット済み, spec=24袋/箱, unit=袋, logicalQty=0, actualQty=null, diffQty=null, categoryId=3, sellingPrice=360.00], StocktakeLineRow[productId=10, shelfLocationId=10, shelfNo=A10, categoryName=第1類, janCode=4907712846093, productName=折りたたみ傘軽量　晴雨兼用 210g, spec=6本/箱, unit=本, logicalQty=0, actualQty=null, diffQty=null, categoryId=3, sellingPrice=1080.00], StocktakeLineRow[productId=28, shelfLocationId=8, shelfNo=A08, categoryName=第1類, janCode=4982103764519, productName=ホワイトボードマーカー黒 中字 速乾, spec=12本/箱, unit=本, logicalQty=0, actualQty=null, diffQty=null, categoryId=3, sellingPrice=180.00], StocktakeLineRow[productId=14, shelfLocationId=4, shelfNo=A04, categoryName=第2類, janCode=4520398712654, productName=ミニ観葉植物ポット 育てやすい品種, spec=2鉢/ケース, unit=鉢, logicalQty=0, actualQty=null, diffQty=null, categoryId=4, sellingPrice=920.00], StocktakeLineRow[productId=12, shelfLocationId=2, shelfNo=A02, categoryName=第2類, janCode=4581237905642, productName=木製ハンガー5本セット 滑り止め付き, spec=8組/セット, unit=組, logicalQty=0, actualQty=null, diffQty=null, categoryId=4, sellingPrice=620.00], StocktakeLineRow[productId=13, shelfLocationId=3, shelfNo=A03, categoryName=第2類, janCode=4906412378905, productName=除菌ウェットシート アルコール配合 80枚, spec=24個/箱, unit=個, logicalQty=0, actualQty=null, diffQty=null, categoryId=4, sellingPrice=320.00], StocktakeLineRow[productId=22, shelfLocationId=2, shelfNo=A02, categoryName=第3類, janCode=4526109874312, productName=クッションカバー45cm 洗える ファスナー式, spec=6枚/セット, unit=枚, logicalQty=0, actualQty=null, diffQty=null, categoryId=5, sellingPrice=610.00], StocktakeLineRow[productId=21, shelfLocationId=1, shelfNo=A01, categoryName=第3類, janCode=4567812039451, productName=バスクリーナー詰替 泡スプレー 350ml, spec=12袋/ケース, unit=袋, logicalQty=0, actualQty=null, diffQty=null, categoryId=5, sellingPrice=330.00], StocktakeLineRow[productId=24, shelfLocationId=4, shelfNo=A04, categoryName=第3類, janCode=4580391276541, productName=電池単3アルカリ10本 長持ちタイプ, spec=12パック/ケース, unit=パック, logicalQty=0, actualQty=null, diffQty=null, categoryId=5, sellingPrice=560.00], StocktakeLineRow[productId=20, shelfLocationId=10, shelfNo=A10, categoryName=第3類, janCode=4903187620457, productName=コードレス卓上扇風機　USB充電 3段階風量, spec=5台/ケース, unit=台, logicalQty=0, actualQty=null, diffQty=null, categoryId=5, sellingPrice=1980.00]]
+2026-05-11 01:55:31.723 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=StocktakeService.listStocktakes() args=[]
+2026-05-11 01:55:31.760 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=StocktakeService.listStocktakes() elapsedMs=34
+2026-05-11 01:55:31.761 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=StocktakeService.listStocktakes() return=[StocktakeSummaryRow[id=3, date=2026-05-10, comment=中間期’25, type=SHELF, status=CREATED, targetCategoryId=null, targetLocation=中間期’25], StocktakeSummaryRow[id=2, date=2026-05-10, comment=, type=CATEGORY, status=CREATED, targetCategoryId=3, targetLocation=], StocktakeSummaryRow[id=1, date=2026-05-10, comment=, type=ALL, status=CREATED, targetCategoryId=null, targetLocation=]]
+2026-05-11 01:57:16.299 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-11 01:57:16.329 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-11 01:57:16.399 INFO  [SpringApplicationShutdownHook] c.e.IMS.config.H2SnapshotManager - H2 snapshot exported: C:\Projects\ims_new\data\tmp\h2-backup.sql
+2026-05-11 01:57:16.405 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-11 01:57:16.431 WARN  [SpringApplicationShutdownHook] o.s.b.f.s.DisposableBeanAdapter - Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: データベースはすでに閉じられています (VM終了時の自動データベースクローズを無効にするためには、db URLに ";DB_CLOSE_ON_EXIT=FALSE" を追加してください)
+Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-05-11 01:57:16.433 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-11 01:57:16.438 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-05-11 07:02:44.983 INFO  [background-preinit] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-05-11 07:02:45.118 INFO  [restartedMain] com.example.IMS.ImsApplication - Starting ImsApplication using Java 21.0.11 with PID 22048 (C:\Projects\ims_new\target\classes started by h4miz in C:\Projects\ims_new)
+2026-05-11 07:02:45.120 INFO  [restartedMain] com.example.IMS.ImsApplication - No active profile set, falling back to 1 default profile: "default"
+2026-05-11 07:02:45.210 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-05-11 07:02:45.211 INFO  [restartedMain] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-05-11 07:02:47.278 INFO  [restartedMain] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-11 07:02:47.489 INFO  [restartedMain] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 193 ms. Found 19 JPA repository interfaces.
+2026-05-11 07:02:49.687 INFO  [restartedMain] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-11 07:02:49.716 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:02:49.722 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-11 07:02:49.722 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.54]
+2026-05-11 07:02:49.822 INFO  [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-11 07:02:49.825 INFO  [restartedMain] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 4612 ms
+2026-05-11 07:02:50.642 INFO  [restartedMain] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-11 07:02:50.723 INFO  [restartedMain] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.49.Final
+2026-05-11 07:02:50.778 INFO  [restartedMain] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-05-11 07:02:51.191 INFO  [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-11 07:02:51.235 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-11 07:02:51.530 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:imsdb user=SA
+2026-05-11 07:02:51.533 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-11 07:02:51.629 INFO  [restartedMain] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-11 07:02:53.836 INFO  [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-11 07:02:53.998 INFO  [restartedMain] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-11 07:03:01.603 INFO  [restartedMain] o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:imsdb'
+2026-05-11 07:03:01.991 INFO  [restartedMain] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-05-11 07:03:02.064 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:03:02.135 INFO  [restartedMain] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-11 07:03:02.166 INFO  [restartedMain] com.example.IMS.ImsApplication - Started ImsApplication in 18.32 seconds (process running for 19.174)
+2026-05-11 07:03:02.197 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:03:02.539 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.run(..) elapsedMs=341
+2026-05-11 07:03:02.544 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.run(..) return=null
+2026-05-11 07:03:02.553 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:03:02.577 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.run(..) elapsedMs=22
+2026-05-11 07:03:02.580 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.run(..) return=null
+2026-05-11 07:03:02.582 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:03:02.623 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.run(..) elapsedMs=40
+2026-05-11 07:03:02.624 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.run(..) return=null
+2026-05-11 07:03:02.625 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:03:02.626 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.run(..) elapsedMs=1
+2026-05-11 07:03:02.626 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.run(..) return=null
+2026-05-11 07:03:02.695 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:03:02.697 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.run(..) elapsedMs=1
+2026-05-11 07:03:02.698 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.run(..) return=null
+2026-05-11 07:03:03.031 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AppDataLifecycleService.importUsersOnStartup() args=[]
+2026-05-11 07:03:03.033 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.importUsersFromDefaultExportFile(..) args=[true]
+2026-05-11 07:03:03.038 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.deleteAllForImport() args=[]
+2026-05-11 07:03:03.092 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.deleteAllForImport() elapsedMs=52
+2026-05-11 07:03:03.092 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.deleteAllForImport() return=null
+2026-05-11 07:03:03.094 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[users]]
+2026-05-11 07:03:03.101 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=7
+2026-05-11 07:03:03.102 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 07:03:03.204 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.importUsersCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@2724f5e0]
+2026-05-11 07:03:03.244 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.importUsersCsv(..) elapsedMs=39
+2026-05-11 07:03:03.244 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.importUsersCsv(..) return=2
+2026-05-11 07:03:03.248 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.recordAudit(..) args=[com.example.IMS.entity.AuditLog@2edfcced]
+2026-05-11 07:03:03.292 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.recordAudit(..) elapsedMs=42
+2026-05-11 07:03:03.293 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.recordAudit(..) return=null
+2026-05-11 07:03:03.296 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.importUsersFromDefaultExportFile(..) elapsedMs=262
+2026-05-11 07:03:03.296 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.importUsersFromDefaultExportFile(..) return=null
+2026-05-11 07:03:03.297 INFO  [restartedMain] c.e.I.s.AppDataLifecycleService - Startup users import finished from users-export.csv
+2026-05-11 07:03:03.297 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AppDataLifecycleService.importUsersOnStartup() elapsedMs=264
+2026-05-11 07:03:03.297 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AppDataLifecycleService.importUsersOnStartup() return=null
+2026-05-11 07:03:03.298 INFO  [restartedMain] c.e.IMS.config.H2SnapshotManager - H2 snapshot restored: C:\Projects\ims_new\data\tmp\h2-backup.sql
+2026-05-11 07:03:06.421 INFO  [http-nio-8080-exec-7] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-11 07:03:06.422 INFO  [http-nio-8080-exec-7] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-11 07:03:06.431 INFO  [http-nio-8080-exec-7] o.s.web.servlet.DispatcherServlet - Completed initialization in 8 ms
+2026-05-11 07:03:23.487 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuthService.isLocked(..) args=[admin]
+2026-05-11 07:03:23.491 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuthService.isLocked(..) elapsedMs=0
+2026-05-11 07:03:23.492 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuthService.isLocked(..) return=false
+2026-05-11 07:03:23.492 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuthService.authenticate(..) args=[com.example.IMS.form.LoginForm@73dd224e]
+2026-05-11 07:03:23.518 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuthService.authenticate(..) elapsedMs=25
+2026-05-11 07:03:23.519 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuthService.authenticate(..) return=Optional[ADMIN]
+2026-05-11 07:03:23.520 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AppDataLifecycleService.importAllAfterLogin() args=[]
+2026-05-11 07:03:23.523 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.importFromDefaultExportFiles(..) args=[[suppliers, categories, shelves, units, products, users], true]
+2026-05-11 07:03:23.536 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.deleteAllForImport() args=[]
+2026-05-11 07:03:23.564 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.deleteAllForImport() elapsedMs=27
+2026-05-11 07:03:23.565 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.deleteAllForImport() return=null
+2026-05-11 07:03:23.585 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.deleteAllForImport() args=[]
+2026-05-11 07:03:23.608 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.deleteAllForImport() elapsedMs=16
+2026-05-11 07:03:23.609 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.deleteAllForImport() return=null
+2026-05-11 07:03:23.619 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.deleteAllForImport() args=[]
+2026-05-11 07:03:23.635 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.deleteAllForImport() elapsedMs=14
+2026-05-11 07:03:23.635 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.deleteAllForImport() return=null
+2026-05-11 07:03:23.702 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.deleteAllForImport() args=[]
+2026-05-11 07:03:23.741 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.deleteAllForImport() elapsedMs=26
+2026-05-11 07:03:23.742 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.deleteAllForImport() return=null
+2026-05-11 07:03:23.760 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.deleteAllForImport() args=[]
+2026-05-11 07:03:23.828 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.deleteAllForImport() elapsedMs=67
+2026-05-11 07:03:23.828 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.deleteAllForImport() return=null
+2026-05-11 07:03:23.876 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.deleteAllForImport() args=[]
+2026-05-11 07:03:23.886 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.deleteAllForImport() elapsedMs=9
+2026-05-11 07:03:23.886 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.deleteAllForImport() return=null
+2026-05-11 07:03:23.891 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[suppliers, categories, shelves, units, products, users]]
+2026-05-11 07:03:23.907 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=15
+2026-05-11 07:03:23.907 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 07:03:23.909 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@16c46f46]
+2026-05-11 07:03:23.975 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.importCsv(..) elapsedMs=63
+2026-05-11 07:03:23.976 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.importCsv(..) return=11
+2026-05-11 07:03:23.980 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@b10c8c3]
+2026-05-11 07:03:24.009 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.importCsv(..) elapsedMs=28
+2026-05-11 07:03:24.010 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.importCsv(..) return=9
+2026-05-11 07:03:24.012 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@47dc2cdb]
+2026-05-11 07:03:24.182 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.importCsv(..) elapsedMs=169
+2026-05-11 07:03:24.183 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.importCsv(..) return=30
+2026-05-11 07:03:24.188 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@1f49fff]
+2026-05-11 07:03:24.221 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.importCsv(..) elapsedMs=33
+2026-05-11 07:03:24.223 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.importCsv(..) return=14
+2026-05-11 07:03:24.229 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.importUsersCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@7ea103c3]
+2026-05-11 07:03:24.247 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.importUsersCsv(..) elapsedMs=17
+2026-05-11 07:03:24.248 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.importUsersCsv(..) return=2
+2026-05-11 07:03:24.250 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.recordAudit(..) args=[com.example.IMS.entity.AuditLog@71a343f7]
+2026-05-11 07:03:24.253 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.recordAudit(..) elapsedMs=3
+2026-05-11 07:03:24.253 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.recordAudit(..) return=null
+2026-05-11 07:03:24.255 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@3f03ce6]
+2026-05-11 07:03:24.265 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[products]]
+2026-05-11 07:03:24.270 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=4
+2026-05-11 07:03:24.270 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 07:03:26.609 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.importCsv(..) elapsedMs=2348
+2026-05-11 07:03:26.615 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.importCsv(..) return=30
+2026-05-11 07:03:26.623 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.importFromDefaultExportFiles(..) elapsedMs=3098
+2026-05-11 07:03:26.623 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.importFromDefaultExportFiles(..) return=null
+2026-05-11 07:03:26.624 INFO  [http-nio-8080-exec-5] c.e.I.s.AppDataLifecycleService - Post-login full CSV import finished
+2026-05-11 07:03:26.626 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AppDataLifecycleService.importAllAfterLogin() elapsedMs=3104
+2026-05-11 07:03:26.626 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AppDataLifecycleService.importAllAfterLogin() return=null
+2026-05-11 07:03:26.685 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 07:03:26.710 INFO  [http-nio-8080-exec-3] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=23
+2026-05-11 07:03:26.711 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 07:03:33.974 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.findPage(..) args=[Page request [number: 0, size 10, sort: UNSORTED], p.jan_code, ASC]
+2026-05-11 07:03:34.244 INFO  [http-nio-8080-exec-10] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.findPage(..) elapsedMs=264
+2026-05-11 07:03:34.247 INFO  [http-nio-8080-exec-10] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.findPage(..) return=Page 1 of 3 containing com.example.IMS.model.ProductListRow instances
+2026-05-11 07:03:36.594 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 07:03:36.658 INFO  [http-nio-8080-exec-8] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=62
+2026-05-11 07:03:36.659 INFO  [http-nio-8080-exec-8] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 07:03:43.143 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 07:03:43.154 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=10
+2026-05-11 07:03:43.155 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 07:03:43.158 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.searchAuditLogs(..) args=[null, null, null, null, null]
+2026-05-11 07:03:43.195 INFO  [http-nio-8080-exec-2] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.searchAuditLogs(..) elapsedMs=36
+2026-05-11 07:03:43.199 INFO  [http-nio-8080-exec-2] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.searchAuditLogs(..) return=[com.example.IMS.entity.AuditLog@66971f93, com.example.IMS.entity.AuditLog@3c9f229c, com.example.IMS.entity.AuditLog@68be9988, com.example.IMS.entity.AuditLog@5ac4639, com.example.IMS.entity.AuditLog@5b19aa98]
+2026-05-11 07:05:45.295 INFO  [File Watcher] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2026-05-11 07:05:45.329 INFO  [Thread-5] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-11 07:05:45.335 INFO  [tomcat-shutdown] o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:05:45.355 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-11 07:05:45.358 INFO  [Thread-5] o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:05:45.437 INFO  [Thread-5] c.e.IMS.config.H2SnapshotManager - H2 snapshot exported: C:\Projects\ims_new\data\tmp\h2-backup.sql
+2026-05-11 07:05:45.443 INFO  [Thread-5] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-11 07:05:45.469 WARN  [Thread-5] o.s.b.f.s.DisposableBeanAdapter - Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: データベースはすでに閉じられています (VM終了時の自動データベースクローズを無効にするためには、db URLに ";DB_CLOSE_ON_EXIT=FALSE" を追加してください)
+Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-05-11 07:05:45.476 INFO  [Thread-5] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-11 07:05:45.489 INFO  [Thread-5] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-05-11 07:05:46.196 INFO  [restartedMain] com.example.IMS.ImsApplication - Starting ImsApplication using Java 21.0.11 with PID 22048 (C:\Projects\ims_new\target\classes started by h4miz in C:\Projects\ims_new)
+2026-05-11 07:05:46.198 INFO  [restartedMain] com.example.IMS.ImsApplication - No active profile set, falling back to 1 default profile: "default"
+2026-05-11 07:05:47.287 INFO  [restartedMain] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-11 07:05:47.457 INFO  [restartedMain] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 164 ms. Found 19 JPA repository interfaces.
+2026-05-11 07:05:48.631 INFO  [restartedMain] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-11 07:05:48.643 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:05:48.646 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-11 07:05:48.647 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.54]
+2026-05-11 07:05:48.715 INFO  [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-11 07:05:48.719 INFO  [restartedMain] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2490 ms
+2026-05-11 07:05:49.129 INFO  [restartedMain] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-11 07:05:49.138 INFO  [restartedMain] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-05-11 07:05:49.179 INFO  [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-11 07:05:49.181 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+2026-05-11 07:05:49.213 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:imsdb user=SA
+2026-05-11 07:05:49.215 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+2026-05-11 07:05:49.221 INFO  [restartedMain] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-11 07:05:50.244 INFO  [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-11 07:05:50.316 INFO  [restartedMain] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-11 07:05:53.578 INFO  [restartedMain] o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:imsdb'
+2026-05-11 07:05:53.672 INFO  [restartedMain] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-05-11 07:05:53.706 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:05:53.720 INFO  [restartedMain] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-11 07:05:53.739 INFO  [restartedMain] com.example.IMS.ImsApplication - Started ImsApplication in 7.99 seconds (process running for 190.747)
+2026-05-11 07:05:53.752 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:05:53.817 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.run(..) elapsedMs=63
+2026-05-11 07:05:53.827 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.run(..) return=null
+2026-05-11 07:05:53.829 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:05:53.831 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.run(..) elapsedMs=2
+2026-05-11 07:05:53.832 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.run(..) return=null
+2026-05-11 07:05:53.894 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:05:53.897 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.run(..) elapsedMs=1
+2026-05-11 07:05:53.897 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.run(..) return=null
+2026-05-11 07:05:53.902 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:05:53.965 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.run(..) elapsedMs=63
+2026-05-11 07:05:53.966 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.run(..) return=null
+2026-05-11 07:05:53.968 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:05:53.969 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.run(..) elapsedMs=0
+2026-05-11 07:05:53.969 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.run(..) return=null
+2026-05-11 07:05:53.974 INFO  [restartedMain] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-05-11 07:05:54.184 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AppDataLifecycleService.importUsersOnStartup() args=[]
+2026-05-11 07:05:54.185 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.importUsersFromDefaultExportFile(..) args=[true]
+2026-05-11 07:05:54.192 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.deleteAllForImport() args=[]
+2026-05-11 07:05:54.212 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.deleteAllForImport() elapsedMs=17
+2026-05-11 07:05:54.213 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.deleteAllForImport() return=null
+2026-05-11 07:05:54.215 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[users]]
+2026-05-11 07:05:54.220 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=3
+2026-05-11 07:05:54.220 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 07:05:54.235 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.importUsersCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@5d8f3bba]
+2026-05-11 07:05:54.256 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.importUsersCsv(..) elapsedMs=21
+2026-05-11 07:05:54.257 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.importUsersCsv(..) return=2
+2026-05-11 07:05:54.258 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.recordAudit(..) args=[com.example.IMS.entity.AuditLog@2f5627f3]
+2026-05-11 07:05:54.266 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.recordAudit(..) elapsedMs=7
+2026-05-11 07:05:54.266 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.recordAudit(..) return=null
+2026-05-11 07:05:54.267 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.importUsersFromDefaultExportFile(..) elapsedMs=82
+2026-05-11 07:05:54.269 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.importUsersFromDefaultExportFile(..) return=null
+2026-05-11 07:05:54.269 INFO  [restartedMain] c.e.I.s.AppDataLifecycleService - Startup users import finished from users-export.csv
+2026-05-11 07:05:54.269 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AppDataLifecycleService.importUsersOnStartup() elapsedMs=84
+2026-05-11 07:05:54.269 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AppDataLifecycleService.importUsersOnStartup() return=null
+2026-05-11 07:05:54.269 INFO  [restartedMain] c.e.IMS.config.H2SnapshotManager - H2 snapshot restored: C:\Projects\ims_new\data\tmp\h2-backup.sql
+2026-05-11 07:05:55.170 INFO  [File Watcher] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2026-05-11 07:05:55.174 INFO  [Thread-7] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-11 07:05:55.177 INFO  [tomcat-shutdown] o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:05:55.183 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-11 07:05:55.186 INFO  [Thread-7] o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:05:55.220 INFO  [Thread-7] c.e.IMS.config.H2SnapshotManager - H2 snapshot exported: C:\Projects\ims_new\data\tmp\h2-backup.sql
+2026-05-11 07:05:55.224 INFO  [Thread-7] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-11 07:05:55.228 WARN  [Thread-7] o.s.b.f.s.DisposableBeanAdapter - Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: データベースはすでに閉じられています (VM終了時の自動データベースクローズを無効にするためには、db URLに ";DB_CLOSE_ON_EXIT=FALSE" を追加してください)
+Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-05-11 07:05:55.229 INFO  [Thread-7] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+2026-05-11 07:05:55.231 INFO  [Thread-7] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+2026-05-11 07:05:55.559 INFO  [restartedMain] com.example.IMS.ImsApplication - Starting ImsApplication using Java 21.0.11 with PID 22048 (C:\Projects\ims_new\target\classes started by h4miz in C:\Projects\ims_new)
+2026-05-11 07:05:55.561 INFO  [restartedMain] com.example.IMS.ImsApplication - No active profile set, falling back to 1 default profile: "default"
+2026-05-11 07:05:56.122 INFO  [restartedMain] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-11 07:05:56.206 INFO  [restartedMain] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 81 ms. Found 19 JPA repository interfaces.
+2026-05-11 07:05:56.656 INFO  [restartedMain] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-11 07:05:56.658 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:05:56.659 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-11 07:05:56.660 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.54]
+2026-05-11 07:05:56.723 INFO  [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-11 07:05:56.726 INFO  [restartedMain] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1147 ms
+2026-05-11 07:05:56.849 INFO  [restartedMain] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-11 07:05:56.855 INFO  [restartedMain] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-05-11 07:05:56.887 INFO  [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-11 07:05:56.889 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+2026-05-11 07:05:56.917 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:imsdb user=SA
+2026-05-11 07:05:56.918 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+2026-05-11 07:05:56.923 INFO  [restartedMain] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-3)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-11 07:05:57.605 INFO  [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-11 07:05:57.667 INFO  [restartedMain] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-11 07:06:00.318 INFO  [restartedMain] o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:imsdb'
+2026-05-11 07:06:00.404 INFO  [restartedMain] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-05-11 07:06:00.428 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:06:00.442 INFO  [restartedMain] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-11 07:06:00.456 INFO  [restartedMain] com.example.IMS.ImsApplication - Started ImsApplication in 5.06 seconds (process running for 197.464)
+2026-05-11 07:06:00.461 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:06:00.470 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.run(..) elapsedMs=7
+2026-05-11 07:06:00.473 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.run(..) return=null
+2026-05-11 07:06:00.473 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:06:00.534 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.run(..) elapsedMs=60
+2026-05-11 07:06:00.535 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.run(..) return=null
+2026-05-11 07:06:00.536 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:06:00.537 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.run(..) elapsedMs=1
+2026-05-11 07:06:00.537 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.run(..) return=null
+2026-05-11 07:06:00.538 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:06:00.539 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.run(..) elapsedMs=0
+2026-05-11 07:06:00.541 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.run(..) return=null
+2026-05-11 07:06:00.546 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:06:00.611 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.run(..) elapsedMs=63
+2026-05-11 07:06:00.612 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.run(..) return=null
+2026-05-11 07:06:00.678 INFO  [restartedMain] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-05-11 07:06:00.834 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AppDataLifecycleService.importUsersOnStartup() args=[]
+2026-05-11 07:06:00.835 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.importUsersFromDefaultExportFile(..) args=[true]
+2026-05-11 07:06:00.840 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.deleteAllForImport() args=[]
+2026-05-11 07:06:00.855 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.deleteAllForImport() elapsedMs=14
+2026-05-11 07:06:00.856 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.deleteAllForImport() return=null
+2026-05-11 07:06:00.857 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[users]]
+2026-05-11 07:06:00.861 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=3
+2026-05-11 07:06:00.861 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 07:06:00.873 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.importUsersCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@3bb2ec7a]
+2026-05-11 07:06:00.887 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.importUsersCsv(..) elapsedMs=14
+2026-05-11 07:06:00.887 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.importUsersCsv(..) return=2
+2026-05-11 07:06:00.889 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.recordAudit(..) args=[com.example.IMS.entity.AuditLog@7419fd82]
+2026-05-11 07:06:00.895 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.recordAudit(..) elapsedMs=5
+2026-05-11 07:06:00.895 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.recordAudit(..) return=null
+2026-05-11 07:06:00.897 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.importUsersFromDefaultExportFile(..) elapsedMs=63
+2026-05-11 07:06:00.898 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.importUsersFromDefaultExportFile(..) return=null
+2026-05-11 07:06:00.898 INFO  [restartedMain] c.e.I.s.AppDataLifecycleService - Startup users import finished from users-export.csv
+2026-05-11 07:06:00.898 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AppDataLifecycleService.importUsersOnStartup() elapsedMs=64
+2026-05-11 07:06:00.898 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AppDataLifecycleService.importUsersOnStartup() return=null
+2026-05-11 07:06:00.898 INFO  [restartedMain] c.e.IMS.config.H2SnapshotManager - H2 snapshot restored: C:\Projects\ims_new\data\tmp\h2-backup.sql
+2026-05-11 07:06:10.402 INFO  [File Watcher] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-05-11 07:06:10.407 INFO  [Thread-12] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-11 07:06:10.408 INFO  [tomcat-shutdown] o.a.coyote.http11.Http11NioProtocol - Pausing ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:06:10.423 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-11 07:06:10.425 INFO  [Thread-12] o.a.coyote.http11.Http11NioProtocol - Stopping ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:06:10.456 INFO  [Thread-12] c.e.IMS.config.H2SnapshotManager - H2 snapshot exported: C:\Projects\ims_new\data\tmp\h2-backup.sql
+2026-05-11 07:06:10.458 INFO  [Thread-12] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-11 07:06:10.462 WARN  [Thread-12] o.s.b.f.s.DisposableBeanAdapter - Invocation of destroy method failed on bean with name 'inMemoryDatabaseShutdownExecutor': org.h2.jdbc.JdbcSQLNonTransientConnectionException: データベースはすでに閉じられています (VM終了時の自動データベースクローズを無効にするためには、db URLに ";DB_CLOSE_ON_EXIT=FALSE" を追加してください)
+Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-232]
+2026-05-11 07:06:10.463 INFO  [Thread-12] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+2026-05-11 07:06:10.465 INFO  [Thread-12] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+2026-05-11 07:06:10.800 INFO  [restartedMain] com.example.IMS.ImsApplication - Starting ImsApplication using Java 21.0.11 with PID 22048 (C:\Projects\ims_new\target\classes started by h4miz in C:\Projects\ims_new)
+2026-05-11 07:06:10.803 INFO  [restartedMain] com.example.IMS.ImsApplication - No active profile set, falling back to 1 default profile: "default"
+2026-05-11 07:06:11.368 INFO  [restartedMain] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-11 07:06:11.446 INFO  [restartedMain] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 73 ms. Found 19 JPA repository interfaces.
+2026-05-11 07:06:11.838 INFO  [restartedMain] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-11 07:06:11.841 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:06:11.842 INFO  [restartedMain] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-11 07:06:11.843 INFO  [restartedMain] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.54]
+2026-05-11 07:06:11.878 INFO  [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-05-11 07:06:11.879 INFO  [restartedMain] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1056 ms
+2026-05-11 07:06:11.987 INFO  [restartedMain] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-11 07:06:11.992 INFO  [restartedMain] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-05-11 07:06:12.020 INFO  [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-11 07:06:12.022 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Starting...
+2026-05-11 07:06:12.044 INFO  [restartedMain] com.zaxxer.hikari.pool.HikariPool - HikariPool-4 - Added connection conn30: url=jdbc:h2:mem:imsdb user=SA
+2026-05-11 07:06:12.046 INFO  [restartedMain] com.zaxxer.hikari.HikariDataSource - HikariPool-4 - Start completed.
+2026-05-11 07:06:12.066 INFO  [restartedMain] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-4)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-11 07:06:12.708 INFO  [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-11 07:06:12.769 INFO  [restartedMain] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-11 07:06:14.675 INFO  [restartedMain] o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:imsdb'
+2026-05-11 07:06:14.733 INFO  [restartedMain] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-05-11 07:06:14.749 INFO  [restartedMain] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-05-11 07:06:14.760 INFO  [restartedMain] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-11 07:06:14.775 INFO  [restartedMain] com.example.IMS.ImsApplication - Started ImsApplication in 4.159 seconds (process running for 211.784)
+2026-05-11 07:06:14.843 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:06:14.861 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.run(..) elapsedMs=16
+2026-05-11 07:06:14.865 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.run(..) return=null
+2026-05-11 07:06:14.867 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:06:14.916 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.run(..) elapsedMs=47
+2026-05-11 07:06:14.916 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.run(..) return=null
+2026-05-11 07:06:14.918 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:06:14.922 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.run(..) elapsedMs=2
+2026-05-11 07:06:14.923 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.run(..) return=null
+2026-05-11 07:06:14.923 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:06:14.924 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.run(..) elapsedMs=0
+2026-05-11 07:06:14.925 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.run(..) return=null
+2026-05-11 07:06:14.925 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.run(..) args=[[Ljava.lang.String;@22910492]
+2026-05-11 07:06:14.927 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.run(..) elapsedMs=0
+2026-05-11 07:06:14.927 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.run(..) return=null
+2026-05-11 07:06:14.928 INFO  [restartedMain] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-05-11 07:06:15.049 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AppDataLifecycleService.importUsersOnStartup() args=[]
+2026-05-11 07:06:15.051 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.importUsersFromDefaultExportFile(..) args=[true]
+2026-05-11 07:06:15.055 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.deleteAllForImport() args=[]
+2026-05-11 07:06:15.071 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.deleteAllForImport() elapsedMs=14
+2026-05-11 07:06:15.071 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.deleteAllForImport() return=null
+2026-05-11 07:06:15.073 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[users]]
+2026-05-11 07:06:15.075 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=2
+2026-05-11 07:06:15.076 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 07:06:15.084 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.importUsersCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@18faf2db]
+2026-05-11 07:06:15.099 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.importUsersCsv(..) elapsedMs=13
+2026-05-11 07:06:15.100 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.importUsersCsv(..) return=2
+2026-05-11 07:06:15.102 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.recordAudit(..) args=[com.example.IMS.entity.AuditLog@26985f61]
+2026-05-11 07:06:15.107 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.recordAudit(..) elapsedMs=4
+2026-05-11 07:06:15.107 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.recordAudit(..) return=null
+2026-05-11 07:06:15.109 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.importUsersFromDefaultExportFile(..) elapsedMs=57
+2026-05-11 07:06:15.109 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.importUsersFromDefaultExportFile(..) return=null
+2026-05-11 07:06:15.110 INFO  [restartedMain] c.e.I.s.AppDataLifecycleService - Startup users import finished from users-export.csv
+2026-05-11 07:06:15.110 INFO  [restartedMain] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AppDataLifecycleService.importUsersOnStartup() elapsedMs=59
+2026-05-11 07:06:15.110 INFO  [restartedMain] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AppDataLifecycleService.importUsersOnStartup() return=null
+2026-05-11 07:06:15.110 INFO  [restartedMain] c.e.IMS.config.H2SnapshotManager - H2 snapshot restored: C:\Projects\ims_new\data\tmp\h2-backup.sql
+2026-05-11 07:09:57.076 INFO  [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-11 07:09:57.084 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-11 07:09:57.097 INFO  [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 12 ms
+2026-05-11 07:10:14.501 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuthService.isLocked(..) args=[admin]
+2026-05-11 07:10:14.509 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuthService.isLocked(..) elapsedMs=1
+2026-05-11 07:10:14.510 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuthService.isLocked(..) return=false
+2026-05-11 07:10:14.510 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuthService.authenticate(..) args=[com.example.IMS.form.LoginForm@43fa9cc7]
+2026-05-11 07:10:14.658 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuthService.authenticate(..) elapsedMs=148
+2026-05-11 07:10:14.659 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuthService.authenticate(..) return=Optional[ADMIN]
+2026-05-11 07:10:14.661 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AppDataLifecycleService.importAllAfterLogin() args=[]
+2026-05-11 07:10:14.663 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CsvService.importFromDefaultExportFiles(..) args=[[suppliers, categories, shelves, units, products, users], true]
+2026-05-11 07:10:14.679 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.deleteAllForImport() args=[]
+2026-05-11 07:10:14.735 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.deleteAllForImport() elapsedMs=55
+2026-05-11 07:10:14.736 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.deleteAllForImport() return=null
+2026-05-11 07:10:14.772 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.deleteAllForImport() args=[]
+2026-05-11 07:10:14.796 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.deleteAllForImport() elapsedMs=23
+2026-05-11 07:10:14.800 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.deleteAllForImport() return=null
+2026-05-11 07:10:14.813 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.deleteAllForImport() args=[]
+2026-05-11 07:10:14.837 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.deleteAllForImport() elapsedMs=22
+2026-05-11 07:10:14.838 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.deleteAllForImport() return=null
+2026-05-11 07:10:14.875 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.deleteAllForImport() args=[]
+2026-05-11 07:10:14.895 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.deleteAllForImport() elapsedMs=19
+2026-05-11 07:10:14.897 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.deleteAllForImport() return=null
+2026-05-11 07:10:14.913 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.deleteAllForImport() args=[]
+2026-05-11 07:10:14.976 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.deleteAllForImport() elapsedMs=61
+2026-05-11 07:10:14.978 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.deleteAllForImport() return=null
+2026-05-11 07:10:15.029 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.deleteAllForImport() args=[]
+2026-05-11 07:10:15.038 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.deleteAllForImport() elapsedMs=7
+2026-05-11 07:10:15.039 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.deleteAllForImport() return=null
+2026-05-11 07:10:15.052 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[suppliers, categories, shelves, units, products, users]]
+2026-05-11 07:10:15.082 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=29
+2026-05-11 07:10:15.083 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 07:10:15.087 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=SupplierService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@6b2a9ba]
+2026-05-11 07:10:15.165 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=SupplierService.importCsv(..) elapsedMs=76
+2026-05-11 07:10:15.166 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=SupplierService.importCsv(..) return=11
+2026-05-11 07:10:15.169 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=CategoryService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@3db12cf]
+2026-05-11 07:10:15.203 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CategoryService.importCsv(..) elapsedMs=34
+2026-05-11 07:10:15.205 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CategoryService.importCsv(..) return=9
+2026-05-11 07:10:15.208 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ShelfLocationService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@2f8fa797]
+2026-05-11 07:10:15.415 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ShelfLocationService.importCsv(..) elapsedMs=206
+2026-05-11 07:10:15.416 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ShelfLocationService.importCsv(..) return=30
+2026-05-11 07:10:15.418 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UnitSettingService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@75840af7]
+2026-05-11 07:10:15.461 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UnitSettingService.importCsv(..) elapsedMs=42
+2026-05-11 07:10:15.463 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UnitSettingService.importCsv(..) return=14
+2026-05-11 07:10:15.471 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.importUsersCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@1c567f08]
+2026-05-11 07:10:15.488 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.importUsersCsv(..) elapsedMs=16
+2026-05-11 07:10:15.489 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.importUsersCsv(..) return=2
+2026-05-11 07:10:15.491 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.recordAudit(..) args=[com.example.IMS.entity.AuditLog@32f39233]
+2026-05-11 07:10:15.504 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.recordAudit(..) elapsedMs=11
+2026-05-11 07:10:15.506 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.recordAudit(..) return=null
+2026-05-11 07:10:15.508 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=ProductService.importCsv(..) args=[com.example.IMS.service.CsvService$InMemoryMultipartFile@7bfedc43]
+2026-05-11 07:10:15.517 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=DbIdentityResetService.resetForTargets(..) args=[[products]]
+2026-05-11 07:10:15.523 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=DbIdentityResetService.resetForTargets(..) elapsedMs=5
+2026-05-11 07:10:15.523 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=DbIdentityResetService.resetForTargets(..) return=null
+2026-05-11 07:10:16.680 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=ProductService.importCsv(..) elapsedMs=1171
+2026-05-11 07:10:16.681 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=ProductService.importCsv(..) return=30
+2026-05-11 07:10:16.685 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=CsvService.importFromDefaultExportFiles(..) elapsedMs=2020
+2026-05-11 07:10:16.686 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=CsvService.importFromDefaultExportFiles(..) return=null
+2026-05-11 07:10:16.686 INFO  [http-nio-8080-exec-5] c.e.I.s.AppDataLifecycleService - Post-login full CSV import finished
+2026-05-11 07:10:16.687 INFO  [http-nio-8080-exec-5] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AppDataLifecycleService.importAllAfterLogin() elapsedMs=2025
+2026-05-11 07:10:16.687 INFO  [http-nio-8080-exec-5] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AppDataLifecycleService.importAllAfterLogin() return=null
+2026-05-11 07:10:16.708 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 07:10:16.719 INFO  [http-nio-8080-exec-6] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=9
+2026-05-11 07:10:16.719 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 07:10:24.132 INFO  [http-nio-8080-exec-1] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 07:10:24.139 INFO  [http-nio-8080-exec-1] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=6
+2026-05-11 07:10:24.140 INFO  [http-nio-8080-exec-1] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 07:10:24.151 INFO  [http-nio-8080-exec-1] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.searchAuditLogs(..) args=[null, null, null, null, null, Page request [number: 0, size 50, sort: UNSORTED]]
+2026-05-11 07:10:24.183 INFO  [http-nio-8080-exec-1] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.searchAuditLogs(..) elapsedMs=28
+2026-05-11 07:10:24.184 INFO  [http-nio-8080-exec-1] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.searchAuditLogs(..) return=Page 1 of 1 containing com.example.IMS.entity.AuditLog instances
+2026-05-11 07:11:07.366 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 07:11:07.372 INFO  [http-nio-8080-exec-3] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=5
+2026-05-11 07:11:07.374 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 07:11:07.376 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.searchAuditLogs(..) args=[null, null, , , , Page request [number: 0, size 50, sort: UNSORTED]]
+2026-05-11 07:11:07.384 INFO  [http-nio-8080-exec-3] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.searchAuditLogs(..) elapsedMs=7
+2026-05-11 07:11:07.384 INFO  [http-nio-8080-exec-3] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.searchAuditLogs(..) return=Page 1 of 1 containing com.example.IMS.entity.AuditLog instances
+2026-05-11 07:11:15.357 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 07:11:15.365 INFO  [http-nio-8080-exec-6] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=7
+2026-05-11 07:11:15.365 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 07:11:15.369 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.deleteByIds(..) args=[[1]]
+2026-05-11 07:11:15.383 INFO  [http-nio-8080-exec-6] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.deleteByIds(..) elapsedMs=12
+2026-05-11 07:11:15.386 INFO  [http-nio-8080-exec-6] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.deleteByIds(..) return=1
+2026-05-11 07:11:15.436 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 07:11:15.445 INFO  [http-nio-8080-exec-7] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=5
+2026-05-11 07:11:15.445 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true
+2026-05-11 07:11:15.449 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=AuditLogService.searchAuditLogs(..) args=[null, null, , , , Page request [number: 0, size 50, sort: UNSORTED]]
+2026-05-11 07:11:15.456 INFO  [http-nio-8080-exec-7] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=AuditLogService.searchAuditLogs(..) elapsedMs=7
+2026-05-11 07:11:15.456 INFO  [http-nio-8080-exec-7] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=AuditLogService.searchAuditLogs(..) return=Page 1 of 1 containing com.example.IMS.entity.AuditLog instances
+2026-05-11 07:11:20.245 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-BEFORE] method=UserService.isActiveUser(..) args=[admin]
+2026-05-11 07:11:20.253 INFO  [http-nio-8080-exec-9] c.example.IMS.aop.PerformanceAspect - [AOP-PERF] method=UserService.isActiveUser(..) elapsedMs=7
+2026-05-11 07:11:20.253 INFO  [http-nio-8080-exec-9] com.example.IMS.aop.LoggingAspect - [AOP-AFTER] method=UserService.isActiveUser(..) return=true

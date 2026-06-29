@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>発注書PDF</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+      background: #f5f7fb;
+      color: #0f172a;
+    }
+    .sheet {
+      max-width: 1080px;
+      margin: 24px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+    .header {
+      padding: 20px 24px;
+      background: linear-gradient(120deg, #1d4ed8 0%, #0ea5e9 100%);
+      color: #fff;
+    }
+    .header h1 {
+      margin: 0 0 4px 0;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+    }
+    .header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 13px;
+    }
+    .content {
+      padding: 20px 24px 24px 24px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .meta-card {
+      border: 1px solid #dbe3ef;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #f8fbff;
+      font-size: 13px;
+    }
+    .meta-label {
+      color: #475569;
+      margin-right: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid #d7e0ea;
+      padding: 8px 8px;
+      vertical-align: middle;
+      word-break: break-word;
+    }
+    th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    .num { text-align: right; }
+    .jan-cell { font-family: Consolas, "Courier New", monospace; }
+    .barcode-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .barcode {
+      width: 170px;
+      height: 44px;
+    }
+    .total {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0b3aa7;
+    }
+    .back {
+      margin-top: 12px;
+      text-align: right;
+      font-size: 12px;
+    }
+    .back a { color: #1d4ed8; }
+  </style>
+</head>
+<body>
+<div class="sheet">
+  <div class="header">
+    <h1>発注書</h1>
+    <p>Inventory Management System</p>
+  </div>
+  <div class="content">
+    <div class="meta-grid">
+      <div class="meta-card"><span class="meta-label">発注ID</span><span th:text="${order.orderId}"></span></div>
+      <div class="meta-card"><span class="meta-label">発注番号</span><span th:text="${order.orderNo}"></span></div>
+      <div class="meta-card"><span class="meta-label">発注日</span><span th:text="${order.orderDate}"></span></div>
+      <div class="meta-card"><span class="meta-label">仕入先</span><span th:text="${order.supplierName}"></span></div>
+      <div class="meta-card"><span class="meta-label">ステータス</span><span th:text="${order.status == 'ISSUED' ? '発注済' : order.status}"></span></div>
+    </div>
+
+    <table>
+      <thead>
+      <tr>
+        <th style="width: 14%;">JAN</th>
+        <th style="width: 18%;">JAN画像</th>
+        <th style="width: 18%;">商品名</th>
+        <th style="width: 12%;">規格</th>
+        <th style="width: 10%;">発注箱数</th>
+        <th style="width: 14%;">単価</th>
+        <th style="width: 14%;">金額</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="line : ${order.lines}">
+        <td class="jan-cell" th:text="${line.janCode}"></td>
+        <td>
+          <div class="barcode-wrap">
+            <canvas class="barcode" th:attr="data-jan=${line.janCode}"></canvas>
+          </div>
+        </td>
+        <td th:text="${line.productName}"></td>
+        <td th:text="${line.spec}"></td>
+        <td class="num" th:text="${line.orderQtyBox}"></td>
+        <td class="num" th:text="${line.unitPrice}"></td>
+        <td class="num" th:text="${line.lineAmount}"></td>
+      </tr>
+      </tbody>
+    </table>
+
+    <div class="total">合計金額: <span style="margin-left: 10px;" th:text="${order.totalAmount}"></span></div>
+    <div class="back"><a th:href="@{/orders}">一覧へ戻る</a></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bwip-js@4.5.1/dist/bwip-js-min.js"></script>
+<script>
+  const toGs1DatabarLimitedText = (rawJan) => {
+    const digits = (rawJan || '').replace(/\D/g, '');
+    if (digits.length === 13) {
+      return '(01)0' + digits;
+    }
+    if (digits.length === 14) {
+      return '(01)' + digits;
+    }
+    return null;
+  };
+
+  document.querySelectorAll('canvas.barcode').forEach((el) => {
+    const jan = (el.getAttribute('data-jan') || '').trim();
+    const text = toGs1DatabarLimitedText(jan);
+    if (!text) {
+      el.outerHTML = '<span style="font-size:11px;color:#64748b;">JAN形式外</span>';
+      return;
+    }
+    try {
+      bwipjs.toCanvas(el, {
+        bcid: 'databarlimited',
+        text: text,
+        includetext: false,
+        scaleX: 2,
+        scaleY: 2,
+        height: 10,
+        paddingwidth: 0,
+        paddingheight: 0,
+        backgroundcolor: 'FFFFFF'
+      });
+    } catch (e) {
+      el.outerHTML = '<span style="font-size:11px;color:#64748b;">JAN画像不可</span>';
+    }
+  });
+</script>
+</body>
+</html>

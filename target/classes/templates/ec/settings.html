@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<script id="theme-init">(function(){try{var t=localStorage.getItem("ims-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<script defer th:src="@{/js/theme-toggle.js}"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECサイト</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+  <style>
+    .ec-hero {
+      background: linear-gradient(135deg, #0d6efd, #29b6f6);
+      color: #fff;
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .product-card {
+      border: 1px solid var(--bs-border-color);
+      border-radius: 12px;
+      background: var(--bs-card-bg);
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      height: 100%;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0.75rem 1.25rem rgba(0, 0, 0, 0.08);
+    }
+    .product-image-wrap {
+      background: #f8f9fa;
+      aspect-ratio: 4 / 3;
+      max-height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-image-placeholder {
+      color: #6c757d;
+      font-size: 0.9rem;
+    }
+    .product-body {
+      padding: 0.8rem;
+    }
+    .price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #dc3545;
+    }
+    @media (min-width: 768px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1200px) {
+      .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0">ECサイト</h1>
+    <a th:href="@{/dashboard}" class="btn btn-outline-secondary">ダッシュボード</a>
+  </div>
+
+  <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+  <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+  <section class="ec-hero mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div>
+        <div class="small opacity-75">表示対象</div>
+        <div class="h5 mb-0">商品マスタの ECチェックON 商品</div>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge text-bg-light" th:text="|対象 ${#lists.size(ecProducts)} 件|">対象 0 件</span>
+        <span class="badge text-bg-warning" th:text="|買い物カゴ ${ecCartCount} 点|">買い物カゴ 0 点</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="d-flex justify-content-end gap-2 mb-3">
+    <form th:action="@{/ec/cart/clear}" method="post">
+      <button type="submit" class="btn btn-outline-secondary">買い物カゴを空にする</button>
+    </form>
+    <form th:action="@{/ec/purchase}" method="post">
+      <button type="submit" class="btn btn-primary">購入</button>
+    </form>
+  </div>
+
+  <div th:if="${#lists.isEmpty(ecProducts)}" class="alert alert-info">
+    ECチェックONの商品がありません。商品登録画面でECチェックをONにしてください。
+  </div>
+
+  <section th:if="${!#lists.isEmpty(ecProducts)}" class="product-grid">
+    <article class="product-card" th:each="p : ${ecProducts}">
+      <div class="product-image-wrap">
+        <img th:if="${p.imagePath != null and !#strings.isEmpty(p.imagePath)}"
+             th:src="${p.imagePath}" alt="商品画像" class="product-image">
+        <div th:if="${p.imagePath == null or #strings.isEmpty(p.imagePath)}"
+             class="product-image-placeholder">No Image</div>
+      </div>
+      <div class="product-body">
+        <div class="small text-muted mb-1" th:text="|JAN: ${p.janCode}|">JAN: -</div>
+        <h2 class="h6 mb-2" th:text="${p.productName}">商品名</h2>
+        <div class="small text-muted mb-2" th:text="${p.spec}">規格</div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="badge text-bg-success">EC対象</span>
+          <div class="price" th:text="|¥${#numbers.formatDecimal(p.sellingPrice, 0, 'COMMA', 0, 'POINT')}|">¥0</div>
+        </div>
+        <form th:action="@{/ec/cart/add}" method="post" class="mt-3 d-flex gap-2">
+          <input type="hidden" name="productId" th:value="${p.id}">
+          <input type="number" name="qty" min="1" value="1" class="form-control form-control-sm" style="max-width: 72px;">
+          <button type="submit" class="btn btn-sm btn-outline-primary w-100">買い物カゴ</button>
+        </form>
+      </div>
+    </article>
+  </section>
+</div>
+</body>
+</html>

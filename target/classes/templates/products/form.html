@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<script id="theme-init">(function(){try{var t=localStorage.getItem("ims-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme",window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}})();</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<script defer th:src="@{/js/theme-toggle.js}"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品登録</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/theme.css}">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h1 class="h4 mb-4" th:text="${formTitle} ?: '商品登録'"></h1>
+      <form th:action="${formAction}" th:object="${productForm}" method="post" novalidate>
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label">JANコード <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" th:field="*{janCode}">
+            <div class="text-danger small mt-1" th:errors="*{janCode}"></div>
+          </div>
+
+          <div class="col-md-8">
+            <label class="form-label">商品名 <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" th:field="*{productName}">
+            <div class="text-danger small mt-1" th:errors="*{productName}"></div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">規格 <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" th:field="*{spec}">
+            <div class="text-danger small mt-1" th:errors="*{spec}"></div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">カテゴリID <span class="text-danger">*</span></label>
+            <select class="form-select" th:field="*{categoryId}">
+              <option value="">選択してください</option>
+              <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.categoryName}"></option>
+            </select>
+            <div class="text-danger small mt-1" th:errors="*{categoryId}"></div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">棚番ID <span class="text-danger">*</span></label>
+            <select class="form-select" th:field="*{shelfLocationId}">
+              <option value="">選択してください</option>
+              <option th:each="shelf : ${shelves}" th:value="${shelf.id}" th:text="${shelf.displayCode}"></option>
+            </select>
+            <div class="text-danger small mt-1" th:errors="*{shelfLocationId}"></div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">販売価格 <span class="text-danger">*</span></label>
+            <input type="text" class="form-control js-currency" th:field="*{sellingPrice}" inputmode="numeric">
+            <div class="text-danger small mt-1" th:errors="*{sellingPrice}"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">基本在庫数</label>
+            <input type="number" class="form-control" th:field="*{baseStockQty}">
+            <div class="text-danger small mt-1" th:errors="*{baseStockQty}"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">在庫単位</label>
+            <select class="form-select" th:field="*{stockUnit}">
+              <option value="">選択してください</option>
+              <option th:each="unit : ${unitSettings}" th:value="${unit.unitName}" th:text="${unit.unitName}"></option>
+            </select>
+            <div class="text-danger small mt-1" th:errors="*{stockUnit}"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label d-block">ECチェック</label>
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" th:field="*{ecCheck}" id="ecCheckInput">
+              <label class="form-check-label" for="ecCheckInput">対象</label>
+            </div>
+          </div>
+
+          <div class="col-md-12">
+            <label class="form-label">画像（ドラッグ&ドロップ可 / 200x200）</label>
+            <div id="imageDropZone" class="border border-2 border-secondary-subtle rounded d-flex align-items-center justify-content-center bg-white text-muted" style="width: 200px; height: 200px; max-width: 100%;">
+              ここに画像をドラッグ、またはクリックして選択
+            </div>
+            <button id="clearImageBtn" type="button" class="btn btn-sm btn-outline-danger mt-2">画像削除</button>
+            <input id="imageFileInput" type="file" accept="image/*" class="d-none">
+            <input type="hidden" th:field="*{imagePath}">
+            <div class="form-text">画像は自動で200x200に加工して保存します。</div>
+            <div class="text-danger small mt-1" th:errors="*{imagePath}"></div>
+          </div>
+
+          <div class="col-12">
+            <h2 class="h6 mt-3">仕入先（複数設定可） <span class="text-danger">*</span></h2>
+            <div class="text-danger small mt-1" th:if="${#fields.hasGlobalErrors()}" th:each="err : ${#fields.globalErrors()}" th:text="${err}"></div>
+            <div id="supplierRows" class="d-flex flex-column gap-2">
+              <div class="row g-2 supplier-row align-items-end"
+                   th:each="supplierId,stat : *{supplierIds}">
+                <div class="col-md-3">
+                  <label class="form-label">仕入先</label>
+                  <select class="form-select" name="supplierIds">
+                    <option value="">選択してください</option>
+                    <option th:each="s : ${suppliers}" th:value="${s.id}" th:text="${s.name}"
+                            th:selected="${supplierId != null and supplierId == s.id}"></option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">仕入価格</label>
+                  <input type="text" class="form-control js-supplier-currency" name="supplierPurchasePrices" inputmode="numeric"
+                         th:value="*{supplierPurchasePrices[__${stat.index}__]}">
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">発注単位</label>
+                  <select class="form-select" name="supplierOrderUnits">
+                    <option value="">選択してください</option>
+                    <option th:each="unit : ${unitSettings}" th:value="${unit.unitName}" th:text="${unit.unitName}"
+                            th:selected="${unit.unitName == productForm.supplierOrderUnits[stat.index]}"></option>
+                  </select>
+                </div>
+                <div class="col-md-2">
+                  <label class="form-label">換算係数</label>
+                  <input type="number" class="form-control" name="supplierUnitConversionFactors" min="1"
+                         th:value="*{supplierUnitConversionFactors[__${stat.index}__]}">
+                </div>
+                <div class="col-md-1">
+                  <button type="button" class="btn btn-outline-danger w-100 remove-row">-</button>
+                </div>
+              </div>
+            </div>
+            <button id="addSupplierRow" type="button" class="btn btn-sm btn-outline-primary mt-2">+ 行を追加</button>
+          </div>
+
+          <input type="hidden" th:field="*{purchasePrice}">
+          <input type="hidden" th:field="*{orderUnit}">
+          <input type="hidden" th:field="*{unitConversionFactor}">
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+          <button type="submit" class="btn btn-primary" th:text="${submitLabel} ?: '登録'"></button>
+          <a th:href="@{/products}" class="btn btn-outline-secondary">キャンセル</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  const currencyInputs = document.querySelectorAll(".js-currency");
+  const normalizeNumber = (value) => value.replace(/,/g, "").trim();
+  const formatNumber = (value) => (!value || isNaN(Number(value))) ? value : Number(value).toLocaleString("ja-JP");
+  currencyInputs.forEach((input) => {
+    input.addEventListener("blur", () => { input.value = formatNumber(normalizeNumber(input.value)); });
+    input.addEventListener("focus", () => { input.value = normalizeNumber(input.value); });
+    if (input.value) input.value = formatNumber(normalizeNumber(input.value));
+  });
+
+  const dropZone = document.getElementById("imageDropZone");
+  const fileInput = document.getElementById("imageFileInput");
+  const imagePathInput = document.getElementById("imagePath");
+  const clearImageBtn = document.getElementById("clearImageBtn");
+  const resetImagePlaceholder = () => {
+    imagePathInput.value = "";
+    fileInput.value = "";
+    dropZone.innerHTML = "ここに画像をドラッグ、またはクリックして選択";
+  };
+  const setPreview = (dataUrl) => {
+    imagePathInput.value = dataUrl;
+    dropZone.innerHTML = `<img src="${dataUrl}" alt="preview" style="width: 200px; height: 200px; max-width: 100%; object-fit: cover;" />`;
+  };
+  const resizeToSquare = (file) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 200;
+        canvas.height = 200;
+        const ctx = canvas.getContext("2d");
+        const scale = Math.max(200 / img.width, 200 / img.height);
+        const drawWidth = img.width * scale;
+        const drawHeight = img.height * scale;
+        const offsetX = (200 - drawWidth) / 2;
+        const offsetY = (200 - drawHeight) / 2;
+        ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        setPreview(canvas.toDataURL("image/png"));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+  dropZone.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", (e) => { if (e.target.files && e.target.files[0]) resizeToSquare(e.target.files[0]); });
+  ["dragenter", "dragover"].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add("border-primary"); }));
+  ["dragleave", "drop"].forEach((ev) => dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove("border-primary"); }));
+  dropZone.addEventListener("drop", (e) => { const file = e.dataTransfer.files && e.dataTransfer.files[0]; if (file && file.type.startsWith("image/")) resizeToSquare(file); });
+  clearImageBtn.addEventListener("click", resetImagePlaceholder);
+  if (imagePathInput.value) setPreview(imagePathInput.value);
+
+  const supplierRows = document.getElementById("supplierRows");
+  const addBtn = document.getElementById("addSupplierRow");
+  const wireSupplierCurrency = (root) => {
+    root.querySelectorAll(".js-supplier-currency").forEach((input) => {
+      input.addEventListener("blur", () => { input.value = formatNumber(normalizeNumber(input.value)); });
+      input.addEventListener("focus", () => { input.value = normalizeNumber(input.value); });
+      if (input.value) input.value = formatNumber(normalizeNumber(input.value));
+    });
+  };
+  wireSupplierCurrency(supplierRows);
+
+  const toggleSupplierLabels = () => {
+    const rows = supplierRows.querySelectorAll(".supplier-row");
+    rows.forEach((row, index) => {
+      row.querySelectorAll("label.form-label").forEach((label) => {
+        label.style.display = index === 0 ? "" : "none";
+      });
+    });
+  };
+  toggleSupplierLabels();
+
+  addBtn.addEventListener("click", () => {
+    const first = supplierRows.querySelector(".supplier-row");
+    const clone = first.cloneNode(true);
+    clone.querySelectorAll("input").forEach((el) => el.value = "");
+    clone.querySelectorAll("select").forEach((el) => el.value = "");
+    supplierRows.appendChild(clone);
+    wireSupplierCurrency(clone);
+    toggleSupplierLabels();
+  });
+  supplierRows.addEventListener("click", (e) => {
+    if (!e.target.classList.contains("remove-row")) return;
+    const rows = supplierRows.querySelectorAll(".supplier-row");
+    if (rows.length === 1) return;
+    e.target.closest(".supplier-row").remove();
+    toggleSupplierLabels();
+  });
+
+  const form = document.querySelector("form");
+  form.addEventListener("submit", () => {
+    currencyInputs.forEach((input) => { input.value = normalizeNumber(input.value); });
+    const firstPrice = document.querySelector("input[name='supplierPurchasePrices']");
+    const firstOrderUnit = document.querySelector("select[name='supplierOrderUnits']");
+    const firstFactor = document.querySelector("input[name='supplierUnitConversionFactors']");
+    document.querySelectorAll("input[name='supplierPurchasePrices']").forEach((el) => {
+      el.value = normalizeNumber(el.value);
+    });
+    document.getElementById("purchasePrice").value = firstPrice ? firstPrice.value : "";
+    document.getElementById("orderUnit").value = firstOrderUnit ? firstOrderUnit.value : "";
+    document.getElementById("unitConversionFactor").value = firstFactor ? firstFactor.value : "";
+  });
+</script>
+</body>
+</html>
+
+
+
