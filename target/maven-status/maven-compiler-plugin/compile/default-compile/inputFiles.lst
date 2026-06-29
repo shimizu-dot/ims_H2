@@ -90,6 +90,7 @@
 /Users/academia/src/ims_H2/src/main/java/com/example/IMS/service/AuditLogService.java
 /Users/academia/src/ims_H2/src/main/java/com/example/IMS/service/AuthService.java
 /Users/academia/src/ims_H2/src/main/java/com/example/IMS/service/CategoryService.java
+/Users/academia/src/ims_H2/src/main/java/com/example/IMS/service/CsvImportResult.java
 /Users/academia/src/ims_H2/src/main/java/com/example/IMS/service/CsvService.java
 /Users/academia/src/ims_H2/src/main/java/com/example/IMS/service/DbIdentityResetService.java
 /Users/academia/src/ims_H2/src/main/java/com/example/IMS/service/ExpiryCheckService.java
