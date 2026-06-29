@@ -1,13 +1,13 @@
-﻿# 機能仕様（IMS）
+# 機能仕様（IMS）
 
 最終更新: 2026-05-10
-
 
 ## 1. 認証
 - ログイン成功時にダッシュボードへ遷移
 - ログアウトでセッション破棄
-- ログイン成功直後に全CSV対象（`suppliers`, `categories`, `shelves`, `units`, `products`, `users`）を `data/*-export.csv` から取り込み
-- ログアウト時に全CSV対象（`suppliers`, `categories`, `shelves`, `units`, `products`, `users`）を `data/*-export.csv` へ出力
+- ログイン成功直後に全対象CSV（`suppliers`, `categories`, `shelves`, `units`, `products`, `users`）を `data/*-export.csv` から取り込み
+- ログアウト時に全対象CSV（`suppliers`, `categories`, `shelves`, `units`, `products`, `users`）を `data/*-export.csv` へ出力
+- これらの処理は H2 メモリDB上のデータ同期として動作する
 
 ## 2. 商品
 - URL: `/products`, `/products/new`, `/products/{id}/edit`
@@ -131,3 +131,4 @@
 - `prefers-color-scheme` に自動対応
 - `head` 内インラインスクリプトで `data-theme` を先行適用（FOUC防止）
 - ライトテーマ背景はブルー系グラデーション（左上が濃く、右下が薄い）
+- H2 連携はメモリDB、CSV 自動同期、スナップショット保存を前提とする

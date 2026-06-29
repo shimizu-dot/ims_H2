@@ -1,13 +1,13 @@
-﻿# API設計（Webエンドポイント）
+# API設計（Webエンドポイント）
 
 最終更新: 2026-05-10
-
 
 ## 1. 認証
 - `POST /login`
 - `POST /logout`
 - `POST /login` 成功時、サーバー内部で `data/*-export.csv` から全対象を自動インポート
 - `POST /logout` 実行時、サーバー内部で全対象を `data/*-export.csv` へ自動エクスポート
+- これらの処理は H2 メモリDB上のデータ同期として動作する
 
 ## 2. 商品
 - `GET /products`（query: `page`, `size`, `sortBy`, `sortDir`）
@@ -104,3 +104,4 @@
 - 商品CSVはヘッダー付き（最新エクスポート形式）を必須とする
 - 商品インポート時に参照マスタ整合性チェックを実施する
 - 起動時は `users-export.csv` を優先して自動取り込みする
+- 起動・終了時の DB 永続化は H2 スナップショット（`data/tmp/h2-backup.sql`）を前提とする
