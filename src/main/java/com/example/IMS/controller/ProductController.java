@@ -28,6 +28,7 @@ import com.example.IMS.repository.CategoryRepository;
 import com.example.IMS.repository.ShelfLocationRepository;
 import com.example.IMS.repository.SupplierRepository;
 import com.example.IMS.repository.UnitSettingRepository;
+import com.example.IMS.service.CsvImportResult;
 import com.example.IMS.service.ProductService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -264,8 +265,12 @@ public class ProductController {
     @PostMapping("/products/import")
     public String importProducts(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
         try {
-            int count = productService.importCsv(file);
+            CsvImportResult result = productService.importCsvDetailed(file);
+            int count = result.count();
             redirectAttributes.addFlashAttribute("successMessage", "import完了: " + count + "件");
+            if (!result.warnings().isEmpty()) {
+                redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+            }
         } catch (IllegalArgumentException ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }

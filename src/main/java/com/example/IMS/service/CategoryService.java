@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -93,6 +94,11 @@ public class CategoryService implements CommandLineRunner {
 
     @Transactional
     public int importCsv(MultipartFile file) {
+        return importCsvDetailed(file).count();
+    }
+
+    @Transactional
+    public CsvImportResult importCsvDetailed(MultipartFile file) {
         if (file == null || file.isEmpty()) {
             throw new IllegalArgumentException("インポートファイルが空です");
         }
@@ -104,6 +110,7 @@ public class CategoryService implements CommandLineRunner {
         }
 
         int count = 0;
+        List<String> warnings = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new StringReader(csv))) {
             String line;
             int row = 0;
@@ -121,32 +128,36 @@ public class CategoryService implements CommandLineRunner {
                         continue;
                     }
                 }
-                String[] cols = line.split(",", -1);
+                try {
+                    String[] cols = line.split(",", -1);
 
-                Long categoryId = null;
-                String name;
-                if (cols.length >= 2 && cols[0] != null && cols[0].trim().matches("^\\d+$")) {
-                    categoryId = Long.parseLong(cols[0].trim());
-                    name = cols[1].trim();
-                } else {
-                    name = cols[0].trim();
-                }
+                    Long categoryId = null;
+                    String name;
+                    if (cols.length >= 2 && cols[0] != null && cols[0].trim().matches("^\\d+$")) {
+                        categoryId = Long.parseLong(cols[0].trim());
+                        name = value(cols, 1);
+                    } else {
+                        name = value(cols, 0);
+                    }
 
-                if (name.isBlank()) {
-                    throw new IllegalArgumentException("カテゴリ名が空です: " + row + "行目");
+                    if (name.isBlank()) {
+                        throw new IllegalArgumentException("カテゴリ名が空です");
+                    }
+                    Category c = categoryId == null
+                            ? new Category()
+                            : categoryRepository.findById(categoryId).orElseGet(Category::new);
+                    c.setCategoryName(name);
+                    c.setDeleted(false);
+                    categoryRepository.save(c);
+                    count++;
+                } catch (Exception rowEx) {
+                    warnings.add(row + "行目: " + safeRowMessage(rowEx));
                 }
-                Category c = categoryId == null
-                        ? new Category()
-                        : categoryRepository.findById(categoryId).orElseGet(Category::new);
-                c.setCategoryName(name);
-                c.setDeleted(false);
-                categoryRepository.save(c);
-                count++;
             }
         } catch (IOException e) {
             throw new IllegalArgumentException("CSVファイルの読み込みに失敗しました");
         }
-        return count;
+        return new CsvImportResult(count, warnings);
     }
 
     @Override
@@ -155,5 +166,17 @@ public class CategoryService implements CommandLineRunner {
             jdbcTemplate.execute("ALTER TABLE categories DROP COLUMN category_code");
         } catch (Exception ignored) {
         }
+    }
+
+    private String value(String[] cols, int index) {
+        if (index < 0 || index >= cols.length || cols[index] == null) {
+            return "";
+        }
+        return cols[index].trim();
+    }
+
+    private String safeRowMessage(Exception ex) {
+        String message = ex.getMessage();
+        return message == null || message.isBlank() ? "不明なエラー" : message;
     }
 }

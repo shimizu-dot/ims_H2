@@ -23,6 +23,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.IMS.form.SupplierForm;
 import com.example.IMS.model.SupplierListRow;
+import com.example.IMS.service.CsvImportResult;
 import com.example.IMS.service.SupplierService;
 
 import jakarta.validation.Valid;
@@ -146,8 +147,12 @@ public class SupplierController {
     @PostMapping("/suppliers/import")
     public String importSuppliers(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
         try {
-            int count = supplierService.importCsv(file);
+            CsvImportResult result = supplierService.importCsvDetailed(file);
+            int count = result.count();
             redirectAttributes.addFlashAttribute("successMessage", "import完了: " + count + "件");
+            if (!result.warnings().isEmpty()) {
+                redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+            }
         } catch (IllegalArgumentException ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }

@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -264,6 +265,11 @@ public class ProductService {
 
     @Transactional(rollbackFor = Exception.class)
     public int importCsv(MultipartFile file) {
+        return importCsvDetailed(file).count();
+    }
+
+    @Transactional(rollbackFor = Exception.class)
+    public CsvImportResult importCsvDetailed(MultipartFile file) {
         try {
             ensureDiscontinuedColumn();
             if (file == null || file.isEmpty()) {
@@ -282,6 +288,7 @@ public class ProductService {
             }
 
             int count = 0;
+            List<String> warnings = new ArrayList<>();
             try (BufferedReader br = new BufferedReader(new StringReader(csv))) {
                 String line;
                 int row = 0;
@@ -302,141 +309,146 @@ public class ProductService {
                         validateProductHeader(headerMap);
                         continue;
                     }
-                    String[] c = line.split(",", -1);
-                    if (c.length < 11) {
-                        throw new IllegalArgumentException("CSVの列数が不足しています: " + row + "行目");
-                    }
-
-                    int idxJanCode = 0;
-                    int idxProductName = 1;
-                    int idxImagePath = 2;
-                    int idxSpec = 3;
-                    int idxCategoryId = 4;
-                    int idxShelfLocationId = -1;
-                    int idxPurchasePrice;
-                    int idxSellingPrice;
-                    int idxBaseStockQty;
-                    int idxCurrentQty = -1;
-                    int idxStockUnit;
-                    int idxSupplierId = -1;
-                    int idxOrderUnit;
-                    int idxUnitConversionFactor;
-                    int idxEcCheck = -1;
-
-                    if (c.length >= 14) {
-                        // jan,product,image,spec,category,shelf,purchase,selling,base,current,stock,supplier,order,factor
-                        idxShelfLocationId = 5;
-                        idxPurchasePrice = 6;
-                        idxSellingPrice = 7;
-                        idxBaseStockQty = 8;
-                        idxCurrentQty = 9;
-                        idxStockUnit = 10;
-                        idxSupplierId = 11;
-                        idxOrderUnit = 12;
-                        idxUnitConversionFactor = 13;
-                        idxEcCheck = 14;
-                    } else if (c.length == 13) {
-                        // legacy: jan,product,image,spec,category,shelf,purchase,selling,base,stock,supplier,order,factor
-                        idxShelfLocationId = 5;
-                        idxPurchasePrice = 6;
-                        idxSellingPrice = 7;
-                        idxBaseStockQty = 8;
-                        idxStockUnit = 9;
-                        idxSupplierId = 10;
-                        idxOrderUnit = 11;
-                        idxUnitConversionFactor = 12;
-                    } else if (c.length == 12) {
-                        // legacy: jan,product,image,spec,category,shelf,purchase,selling,base,stock,order,factor
-                        idxShelfLocationId = 5;
-                        idxPurchasePrice = 6;
-                        idxSellingPrice = 7;
-                        idxBaseStockQty = 8;
-                        idxStockUnit = 9;
-                        idxOrderUnit = 10;
-                        idxUnitConversionFactor = 11;
-                    } else {
-                        // minimum: jan,product,image,spec,category,purchase,selling,base,stock,order,factor
-                        idxPurchasePrice = 5;
-                        idxSellingPrice = 6;
-                        idxBaseStockQty = 7;
-                        idxStockUnit = 8;
-                        idxOrderUnit = 9;
-                        idxUnitConversionFactor = 10;
-                    }
-
-                    if (headerMap != null && !headerMap.isEmpty()) {
-                        idxJanCode = headerMap.getOrDefault("jan_code", idxJanCode);
-                        idxProductName = headerMap.getOrDefault("product_name", idxProductName);
-                        idxImagePath = headerMap.getOrDefault("image_path", idxImagePath);
-                        idxSpec = headerMap.getOrDefault("spec", idxSpec);
-                        idxCategoryId = headerMap.getOrDefault("category_id", idxCategoryId);
-                        idxShelfLocationId = headerMap.getOrDefault("shelf_location_id", idxShelfLocationId);
-                        idxPurchasePrice = headerMap.getOrDefault("purchase_price", idxPurchasePrice);
-                        idxSellingPrice = headerMap.getOrDefault("selling_price", idxSellingPrice);
-                        idxBaseStockQty = headerMap.getOrDefault("base_stock_qty", idxBaseStockQty);
-                        idxCurrentQty = headerMap.getOrDefault("current_qty", idxCurrentQty);
-                        idxStockUnit = headerMap.getOrDefault("stock_unit", idxStockUnit);
-                        idxSupplierId = headerMap.getOrDefault("supplier_id", idxSupplierId);
-                        idxOrderUnit = headerMap.getOrDefault("order_unit", idxOrderUnit);
-                        idxUnitConversionFactor = headerMap.getOrDefault("unit_conversion_factor", idxUnitConversionFactor);
-                        idxEcCheck = headerMap.getOrDefault("ec_check", idxEcCheck);
-                    }
-
-                    Product p = new Product();
-                    p.setProductCode(generateUniqueProductCode());
-                    p.setJanCode(c[idxJanCode].trim());
-                    p.setProductName(c[idxProductName].trim());
-                    p.setImagePath(c[idxImagePath].trim());
-                    p.setSpec(c[idxSpec].trim());
-                    p.setCategoryId(Long.parseLong(c[idxCategoryId].trim()));
-                    if (idxShelfLocationId >= 0 && idxShelfLocationId < c.length && !c[idxShelfLocationId].trim().isEmpty()) {
-                        p.setShelfLocationId(Long.parseLong(c[idxShelfLocationId].trim()));
-                    }
-                    p.setPurchasePrice(java.math.BigDecimal.valueOf(Integer.parseInt(c[idxPurchasePrice].trim())));
-                    p.setSellingPrice(java.math.BigDecimal.valueOf(Integer.parseInt(c[idxSellingPrice].trim())));
-                    p.setBaseStockQty(Integer.parseInt(c[idxBaseStockQty].trim()));
-                    p.setStockUnit(c[idxStockUnit].trim());
-                    p.setOrderUnit(c[idxOrderUnit].trim());
-                    p.setUnitConversionFactor(Integer.parseInt(c[idxUnitConversionFactor].trim()));
-                    p.setEcCheck(idxEcCheck >= 0 && idxEcCheck < c.length && parseBooleanCsv(c[idxEcCheck]));
-                    p.setDeleted(false);
-                    p.setDiscontinued(false);
-                    if (p.getSellingPrice().compareTo(p.getPurchasePrice()) < 0) {
-                        throw new IllegalArgumentException("必須項目（JANコード・商品名）が未入力です: " + row + "行目");
-                    }
-                    validateMasterReferences(p, idxSupplierId, c, row);
-                    productRepository.save(p);
-
-                    int currentQty = 0;
-                    if (idxCurrentQty >= 0 && idxCurrentQty < c.length && !c[idxCurrentQty].trim().isEmpty()) {
-                        currentQty = Integer.parseInt(c[idxCurrentQty].trim());
-                    }
-                    InventoryBalance balance = inventoryBalanceRepository.findByProductId(p.getId())
-                            .orElseGet(InventoryBalance::new);
-                    balance.setProductId(p.getId());
-                    balance.setCurrentQty(currentQty);
-                    inventoryBalanceRepository.save(balance);
-
-                    if (idxSupplierId >= 0 && idxSupplierId < c.length) {
-                        String supplierIdRaw = c[idxSupplierId].trim();
-                        if (!supplierIdRaw.isEmpty()) {
-                            ProductSupplier ps = new ProductSupplier();
-                            ps.setProductId(p.getId());
-                            ps.setSupplierId(Long.parseLong(supplierIdRaw));
-                            ps.setPurchasePrice(p.getPurchasePrice());
-                            ps.setOrderUnit(p.getOrderUnit());
-                            ps.setUnitConversionFactor(p.getUnitConversionFactor());
-                            ps.setPrimarySupplier(true);
-                            productSupplierRepository.save(ps);
+                    try {
+                        String[] c = line.split(",", -1);
+                        if (c.length < 11) {
+                            throw new IllegalArgumentException("CSVの列数が不足しています");
                         }
+
+                        int idxJanCode = 0;
+                        int idxProductName = 1;
+                        int idxImagePath = 2;
+                        int idxSpec = 3;
+                        int idxCategoryId = 4;
+                        int idxShelfLocationId = -1;
+                        int idxPurchasePrice;
+                        int idxSellingPrice;
+                        int idxBaseStockQty;
+                        int idxCurrentQty = -1;
+                        int idxStockUnit;
+                        int idxSupplierId = -1;
+                        int idxOrderUnit;
+                        int idxUnitConversionFactor;
+                        int idxEcCheck = -1;
+
+                        if (c.length >= 15) {
+                            // jan,product,image,spec,category,shelf,purchase,selling,base,current,stock,supplier,order,factor
+                            idxShelfLocationId = 5;
+                            idxPurchasePrice = 6;
+                            idxSellingPrice = 7;
+                            idxBaseStockQty = 8;
+                            idxCurrentQty = 9;
+                            idxStockUnit = 10;
+                            idxSupplierId = 11;
+                            idxOrderUnit = 12;
+                            idxUnitConversionFactor = 13;
+                            idxEcCheck = 14;
+                        } else if (c.length == 13) {
+                            // legacy: jan,product,image,spec,category,shelf,purchase,selling,base,stock,supplier,order,factor
+                            idxShelfLocationId = 5;
+                            idxPurchasePrice = 6;
+                            idxSellingPrice = 7;
+                            idxBaseStockQty = 8;
+                            idxStockUnit = 9;
+                            idxSupplierId = 10;
+                            idxOrderUnit = 11;
+                            idxUnitConversionFactor = 12;
+                        } else if (c.length == 12) {
+                            // legacy: jan,product,image,spec,category,shelf,purchase,selling,base,stock,order,factor
+                            idxShelfLocationId = 5;
+                            idxPurchasePrice = 6;
+                            idxSellingPrice = 7;
+                            idxBaseStockQty = 8;
+                            idxStockUnit = 9;
+                            idxOrderUnit = 10;
+                            idxUnitConversionFactor = 11;
+                        } else {
+                            // minimum: jan,product,image,spec,category,purchase,selling,base,stock,order,factor
+                            idxPurchasePrice = 5;
+                            idxSellingPrice = 6;
+                            idxBaseStockQty = 7;
+                            idxStockUnit = 8;
+                            idxOrderUnit = 9;
+                            idxUnitConversionFactor = 10;
+                        }
+
+                        if (headerMap != null && !headerMap.isEmpty()) {
+                            idxJanCode = headerMap.getOrDefault("jan_code", idxJanCode);
+                            idxProductName = headerMap.getOrDefault("product_name", idxProductName);
+                            idxImagePath = headerMap.getOrDefault("image_path", idxImagePath);
+                            idxSpec = headerMap.getOrDefault("spec", idxSpec);
+                            idxCategoryId = headerMap.getOrDefault("category_id", idxCategoryId);
+                            idxShelfLocationId = headerMap.getOrDefault("shelf_location_id", idxShelfLocationId);
+                            idxPurchasePrice = headerMap.getOrDefault("purchase_price", idxPurchasePrice);
+                            idxSellingPrice = headerMap.getOrDefault("selling_price", idxSellingPrice);
+                            idxBaseStockQty = headerMap.getOrDefault("base_stock_qty", idxBaseStockQty);
+                            idxCurrentQty = headerMap.getOrDefault("current_qty", idxCurrentQty);
+                            idxStockUnit = headerMap.getOrDefault("stock_unit", idxStockUnit);
+                            idxSupplierId = headerMap.getOrDefault("supplier_id", idxSupplierId);
+                            idxOrderUnit = headerMap.getOrDefault("order_unit", idxOrderUnit);
+                            idxUnitConversionFactor = headerMap.getOrDefault("unit_conversion_factor", idxUnitConversionFactor);
+                            idxEcCheck = headerMap.getOrDefault("ec_check", idxEcCheck);
+                        }
+
+                        Product p = new Product();
+                        p.setProductCode(generateUniqueProductCode());
+                        p.setJanCode(requireValue(c, idxJanCode, row, "JANコード"));
+                        p.setProductName(requireValue(c, idxProductName, row, "商品名"));
+                        p.setImagePath(resolveImagePath(defaultString(c, idxImagePath)));
+                        p.setSpec(requireValue(c, idxSpec, row, "規格"));
+                        p.setCategoryId(parseLong(requireValue(c, idxCategoryId, row, "category_id"), "category_id", row));
+                        if (idxShelfLocationId >= 0 && idxShelfLocationId < c.length && !c[idxShelfLocationId].trim().isEmpty()) {
+                            p.setShelfLocationId(parseLong(c[idxShelfLocationId].trim(), "shelf_location_id", row));
+                        }
+                        p.setPurchasePrice(java.math.BigDecimal.valueOf(parseInt(requireValue(c, idxPurchasePrice, row, "purchase_price"), "purchase_price", row)));
+                        p.setSellingPrice(java.math.BigDecimal.valueOf(parseInt(requireValue(c, idxSellingPrice, row, "selling_price"), "selling_price", row)));
+                        p.setBaseStockQty(parseInt(requireValue(c, idxBaseStockQty, row, "base_stock_qty"), "base_stock_qty", row));
+                        p.setStockUnit(requireValue(c, idxStockUnit, row, "stock_unit"));
+                        p.setOrderUnit(requireValue(c, idxOrderUnit, row, "order_unit"));
+                        p.setUnitConversionFactor(parseInt(requireValue(c, idxUnitConversionFactor, row, "unit_conversion_factor"), "unit_conversion_factor", row));
+                        p.setEcCheck(idxEcCheck >= 0 && idxEcCheck < c.length && parseBooleanCsv(c[idxEcCheck]));
+                        p.setDeleted(false);
+                        p.setDiscontinued(false);
+                        validateMasterReferences(p, idxSupplierId, c, row);
+                        productRepository.save(p);
+
+                        int currentQty = 0;
+                        if (idxCurrentQty >= 0 && idxCurrentQty < c.length && !c[idxCurrentQty].trim().isEmpty()) {
+                            currentQty = parseInt(c[idxCurrentQty].trim(), "current_qty", row);
+                        }
+                        InventoryBalance balance = inventoryBalanceRepository.findByProductId(p.getId())
+                                .orElseGet(InventoryBalance::new);
+                        balance.setProductId(p.getId());
+                        balance.setCurrentQty(currentQty);
+                        inventoryBalanceRepository.save(balance);
+
+                        if (idxSupplierId >= 0 && idxSupplierId < c.length) {
+                            String supplierIdRaw = c[idxSupplierId].trim();
+                            if (!supplierIdRaw.isEmpty()) {
+                                ProductSupplier ps = new ProductSupplier();
+                                ps.setProductId(p.getId());
+                                ps.setSupplierId(parseLong(supplierIdRaw, "supplier_id", row));
+                                ps.setPurchasePrice(p.getPurchasePrice());
+                                ps.setOrderUnit(p.getOrderUnit());
+                                ps.setUnitConversionFactor(p.getUnitConversionFactor());
+                                ps.setPrimarySupplier(true);
+                                productSupplierRepository.save(ps);
+                            }
+                        }
+                        count++;
+                    } catch (Exception rowEx) {
+                        warnings.add(row + "行目: " + safeRowMessage(rowEx));
                     }
-                    count++;
                 }
             } catch (IOException | NumberFormatException e) {
                 throw new IllegalArgumentException("CSVファイルの読み込みに失敗しました");
             }
-            saveHistoryLog("PRODUCT_IMPORT", null, "商品CSVをインポートしました: " + count + "件");
-            return count;
+            if (!warnings.isEmpty()) {
+                saveHistoryLog("PRODUCT_IMPORT", null, "商品CSVをインポートしました: " + count + "件 / エラー: " + warnings.size() + "件");
+            } else {
+                saveHistoryLog("PRODUCT_IMPORT", null, "商品CSVをインポートしました: " + count + "件");
+            }
+            return new CsvImportResult(count, warnings);
         } catch (Exception ex) {
             auditLogService.recordFailure("PRODUCT_IMPORT_FAILED", "products", null, ex.getMessage());
             throw rethrow(ex);
@@ -453,6 +465,45 @@ public class ProductService {
             }
         }
         return map;
+    }
+
+    private String requireValue(String[] columns, int index, int row, String fieldName) {
+        if (index < 0 || index >= columns.length) {
+            throw new IllegalArgumentException(fieldName + " が不足しています");
+        }
+        String value = columns[index] == null ? "" : columns[index].trim();
+        if (value.isEmpty()) {
+            throw new IllegalArgumentException(fieldName + " が未入力です");
+        }
+        return value;
+    }
+
+    private String defaultString(String[] columns, int index) {
+        if (index < 0 || index >= columns.length || columns[index] == null) {
+            return "";
+        }
+        return columns[index].trim();
+    }
+
+    private Long parseLong(String value, String fieldName, int row) {
+        try {
+            return Long.parseLong(value);
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException(fieldName + " が不正です: " + value + " (" + row + "行目)");
+        }
+    }
+
+    private Integer parseInt(String value, String fieldName, int row) {
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException ex) {
+            throw new IllegalArgumentException(fieldName + " が不正です: " + value + " (" + row + "行目)");
+        }
+    }
+
+    private String safeRowMessage(Exception ex) {
+        String message = ex.getMessage();
+        return message == null || message.isBlank() ? "不明なエラー" : message;
     }
     private void validateMasterDataForProductImport() {
         if (supplierRepository.count() == 0) {
@@ -611,7 +662,3 @@ public class ProductService {
         return "true".equals(v) || "1".equals(v) || "yes".equals(v) || "y".equals(v) || "on".equals(v);
     }
 }
-
-
-
-

@@ -37,6 +37,7 @@ import com.example.IMS.form.UnitSettingForm;
 import com.example.IMS.mapper.UnitSettingListMapper;
 import com.example.IMS.model.ShelfListRow;
 import com.example.IMS.repository.CategoryRepository;
+import com.example.IMS.service.CsvImportResult;
 import com.example.IMS.service.CategoryService;
 import com.example.IMS.service.ProductService;
 import com.example.IMS.service.ShelfLocationService;
@@ -165,8 +166,12 @@ public class MasterController {
     @PostMapping("/masters/categories/import")
     public String importCategories(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
         try {
-            int count = categoryService.importCsv(file);
+            CsvImportResult result = categoryService.importCsvDetailed(file);
+            int count = result.count();
             redirectAttributes.addFlashAttribute("successMessage", "import完了: " + count + "件");
+            if (!result.warnings().isEmpty()) {
+                redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+            }
         } catch (IllegalArgumentException ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }
@@ -295,8 +300,12 @@ public class MasterController {
     @PostMapping("/masters/units/import")
     public String importUnits(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
         try {
-            int count = unitSettingService.importCsv(file);
+            CsvImportResult result = unitSettingService.importCsvDetailed(file);
+            int count = result.count();
             redirectAttributes.addFlashAttribute("successMessage", "import完了: " + count + "件");
+            if (!result.warnings().isEmpty()) {
+                redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+            }
         } catch (IllegalArgumentException ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }
@@ -404,8 +413,12 @@ public class MasterController {
     @PostMapping("/masters/shelves/import")
     public String importShelves(@RequestParam("file") MultipartFile file, RedirectAttributes redirectAttributes) {
         try {
-            int count = shelfLocationService.importCsv(file);
+            CsvImportResult result = shelfLocationService.importCsvDetailed(file);
+            int count = result.count();
             redirectAttributes.addFlashAttribute("successMessage", "import完了: " + count + "件");
+            if (!result.warnings().isEmpty()) {
+                redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+            }
         } catch (IllegalArgumentException ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }

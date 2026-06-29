@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
@@ -127,6 +128,11 @@ public class SupplierService implements CommandLineRunner {
 
     @Transactional
     public int importCsv(MultipartFile file) {
+        return importCsvDetailed(file).count();
+    }
+
+    @Transactional
+    public CsvImportResult importCsvDetailed(MultipartFile file) {
         if (file == null || file.isEmpty()) {
             throw new IllegalArgumentException("インポートファイルが空です");
         }
@@ -138,6 +144,7 @@ public class SupplierService implements CommandLineRunner {
         }
 
         int count = 0;
+        List<String> warnings = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new StringReader(csv))) {
             String line;
             int row = 0;
@@ -155,41 +162,45 @@ public class SupplierService implements CommandLineRunner {
                         continue;
                     }
                 }
-                String[] cols = line.split(",", -1);
-                if (cols.length < 2) {
-                    throw new IllegalArgumentException("CSVの列数が不足しています: " + row + "行目");
-                }
+                try {
+                    String[] cols = line.split(",", -1);
+                    if (cols.length < 2) {
+                        throw new IllegalArgumentException("CSVの列数が不足しています");
+                    }
 
-                int startIndex = 0;
-                Long supplierId = null;
-                if (cols.length >= 3 && cols[0] != null && cols[0].trim().matches("^\\d+$")) {
-                    supplierId = Long.parseLong(cols[0].trim());
-                    startIndex = 1;
-                }
-                if (cols.length - startIndex < 2) {
-                    throw new IllegalArgumentException("CSVの列数が不足しています: " + row + "行目");
-                }
+                    int startIndex = 0;
+                    Long supplierId = null;
+                    if (cols.length >= 3 && cols[0] != null && cols[0].trim().matches("^\\d+$")) {
+                        supplierId = Long.parseLong(cols[0].trim());
+                        startIndex = 1;
+                    }
+                    if (cols.length - startIndex < 2) {
+                        throw new IllegalArgumentException("CSVの列数が不足しています");
+                    }
 
-                Supplier supplier = supplierId == null
-                        ? new Supplier()
-                        : supplierRepository.findById(supplierId).orElseGet(Supplier::new);
-                supplier.setName(cols[startIndex].trim());
-                supplier.setPhone(cols[startIndex + 1].trim());
-                supplier.setAddress(cols.length > startIndex + 2 ? cols[startIndex + 2].trim() : null);
-                supplier.setEmail(cols.length > startIndex + 3 ? cols[startIndex + 3].trim() : null);
-                supplier.setContactPerson(cols.length > startIndex + 4 ? cols[startIndex + 4].trim() : null);
-                supplier.setDescription(cols.length > startIndex + 5 ? cols[startIndex + 5].trim() : null);
-                supplier.setDeleted(false);
-                if (supplier.getName().isBlank() || supplier.getPhone().isBlank()) {
-                    throw new IllegalArgumentException("必須項目（名称・電話番号）が未入力です: " + row + "行目");
+                    Supplier supplier = supplierId == null
+                            ? new Supplier()
+                            : supplierRepository.findById(supplierId).orElseGet(Supplier::new);
+                    supplier.setName(value(cols, startIndex));
+                    supplier.setPhone(value(cols, startIndex + 1));
+                    supplier.setAddress(optionalValue(cols, startIndex + 2));
+                    supplier.setEmail(optionalValue(cols, startIndex + 3));
+                    supplier.setContactPerson(optionalValue(cols, startIndex + 4));
+                    supplier.setDescription(optionalValue(cols, startIndex + 5));
+                    supplier.setDeleted(false);
+                    if (supplier.getName().isBlank() || supplier.getPhone().isBlank()) {
+                        throw new IllegalArgumentException("必須項目（名称・電話番号）が未入力です");
+                    }
+                    supplierRepository.save(supplier);
+                    count++;
+                } catch (Exception rowEx) {
+                    warnings.add(row + "行目: " + safeRowMessage(rowEx));
                 }
-                supplierRepository.save(supplier);
-                count++;
             }
         } catch (IOException e) {
             throw new IllegalArgumentException("CSVファイルの読み込みに失敗しました");
         }
-        return count;
+        return new CsvImportResult(count, warnings);
     }
 
     @Override
@@ -211,5 +222,25 @@ public class SupplierService implements CommandLineRunner {
 
     private String escape(String value) {
         return value == null ? "" : value.replace(",", " ");
+    }
+
+    private String value(String[] cols, int index) {
+        if (index < 0 || index >= cols.length || cols[index] == null) {
+            return "";
+        }
+        return cols[index].trim();
+    }
+
+    private String optionalValue(String[] cols, int index) {
+        if (index < 0 || index >= cols.length || cols[index] == null) {
+            return null;
+        }
+        String value = cols[index].trim();
+        return value.isEmpty() ? null : value;
+    }
+
+    private String safeRowMessage(Exception ex) {
+        String message = ex.getMessage();
+        return message == null || message.isBlank() ? "不明なエラー" : message;
     }
 }

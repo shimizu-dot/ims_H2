@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -93,6 +94,11 @@ public class UnitSettingService implements CommandLineRunner {
 
     @Transactional
     public int importCsv(MultipartFile file) {
+        return importCsvDetailed(file).count();
+    }
+
+    @Transactional
+    public CsvImportResult importCsvDetailed(MultipartFile file) {
         if (file == null || file.isEmpty()) {
             throw new IllegalArgumentException("インポートファイルが空です");
         }
@@ -104,6 +110,7 @@ public class UnitSettingService implements CommandLineRunner {
         }
 
         int count = 0;
+        List<String> warnings = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new StringReader(csv))) {
             String line;
             int row = 0;
@@ -121,21 +128,25 @@ public class UnitSettingService implements CommandLineRunner {
                         continue;
                     }
                 }
-                String[] cols = line.split(",", -1);
-                String name = cols.length >= 2 ? cols[1].trim() : cols[0].trim();
-                if (name.isBlank()) {
-                    throw new IllegalArgumentException("単位名が空です: " + row + "行目");
+                try {
+                    String[] cols = line.split(",", -1);
+                    String name = cols.length >= 2 ? value(cols, 1) : value(cols, 0);
+                    if (name.isBlank()) {
+                        throw new IllegalArgumentException("単位名が空です");
+                    }
+                    UnitSetting u = new UnitSetting();
+                    u.setUnitName(name);
+                    u.setDeleted(false);
+                    unitSettingRepository.save(u);
+                    count++;
+                } catch (Exception rowEx) {
+                    warnings.add(row + "行目: " + safeRowMessage(rowEx));
                 }
-                UnitSetting u = new UnitSetting();
-                u.setUnitName(name);
-                u.setDeleted(false);
-                unitSettingRepository.save(u);
-                count++;
             }
         } catch (IOException e) {
             throw new IllegalArgumentException("CSVファイルの読み込みに失敗しました");
         }
-        return count;
+        return new CsvImportResult(count, warnings);
     }
 
     @Override
@@ -145,6 +156,17 @@ public class UnitSettingService implements CommandLineRunner {
         } catch (Exception ignored) {
         }
     }
-}
 
+    private String value(String[] cols, int index) {
+        if (index < 0 || index >= cols.length || cols[index] == null) {
+            return "";
+        }
+        return cols[index].trim();
+    }
+
+    private String safeRowMessage(Exception ex) {
+        String message = ex.getMessage();
+        return message == null || message.isBlank() ? "不明なエラー" : message;
+    }
+}
 

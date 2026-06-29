@@ -126,6 +126,11 @@ public class ShelfLocationService {
 
     @Transactional
     public int importCsv(MultipartFile file) {
+        return importCsvDetailed(file).count();
+    }
+
+    @Transactional
+    public CsvImportResult importCsvDetailed(MultipartFile file) {
         if (file == null || file.isEmpty()) {
             throw new IllegalArgumentException("インポートファイルが空です");
         }
@@ -138,6 +143,7 @@ public class ShelfLocationService {
         }
 
         int count = 0;
+        List<String> warnings = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new StringReader(csv))) {
             String line;
             int row = 0;
@@ -155,44 +161,47 @@ public class ShelfLocationService {
                         continue;
                     }
                 }
-                String[] cols = line.split(",", -1);
-                if (cols.length < 3) {
-                    throw new IllegalArgumentException("CSV形式が不正です: " + row + "行目");
-                }
-
-                Long shelfId = null;
-                int startIndex = 0;
-                if (cols.length >= 3 && cols[0] != null && cols[0].trim().matches("^\\d+$")) {
-                    shelfId = Long.parseLong(cols[0].trim());
-                    startIndex = 1;
-                }
-
-                String shelfName = normalizeShelfName(cols[startIndex]);
-                int shelfNumber;
                 try {
-                    shelfNumber = Integer.parseInt(cols[startIndex + 1].trim());
-                } catch (NumberFormatException ex) {
-                    throw new IllegalArgumentException("棚番号は数字で入力してください: " + row + "行目");
+                    String[] cols = line.split(",", -1);
+                    if (cols.length < 3) {
+                        throw new IllegalArgumentException("CSV形式が不正です");
+                    }
+
+                    Long shelfId = null;
+                    int startIndex = 0;
+                    if (cols.length >= 3 && cols[0] != null && cols[0].trim().matches("^\\d+$")) {
+                        shelfId = Long.parseLong(cols[0].trim());
+                        startIndex = 1;
+                    }
+
+                    String shelfName = normalizeShelfName(value(cols, startIndex));
+                    int shelfNumber;
+                    try {
+                        shelfNumber = Integer.parseInt(value(cols, startIndex + 1));
+                    } catch (NumberFormatException ex) {
+                        throw new IllegalArgumentException("棚番号は数字で入力してください");
+                    }
+                    if (shelfNumber < 1 || shelfNumber > 99) {
+                        throw new IllegalArgumentException("棚番号は1〜99で入力してください");
+                    }
+                    if (shelfLocationRepository.existsByShelfNameAndShelfNumber(shelfName, shelfNumber)) {
+                        continue;
+                    }
+                    ShelfLocation shelf = shelfId == null
+                            ? new ShelfLocation()
+                            : shelfLocationRepository.findById(shelfId).orElseGet(ShelfLocation::new);
+                    shelf.setShelfName(shelfName);
+                    shelf.setShelfNumber(shelfNumber);
+                    shelfLocationRepository.save(shelf);
+                    count++;
+                } catch (Exception rowEx) {
+                    warnings.add(row + "行目: " + safeRowMessage(rowEx));
                 }
-                if (shelfNumber < 1 || shelfNumber > 99) {
-                    throw new IllegalArgumentException("棚番号は1〜99で入力してください: " + row + "行目");
-                }
-                if (shelfLocationRepository.existsByShelfNameAndShelfNumber(shelfName, shelfNumber)) {
-                    continue;
-                }
-                ShelfLocation shelf = shelfId == null
-                        ? new ShelfLocation()
-                        : shelfLocationRepository.findById(shelfId).orElseGet(ShelfLocation::new);
-                shelf.setShelfName(shelfName);
-                shelf.setShelfNumber(shelfNumber);
-                shelfLocationRepository.save(shelf);
-                count++;
             }
         } catch (IOException e) {
             throw new IllegalArgumentException("CSVファイルの読み込みに失敗しました");
         }
-
-        return count;
+        return new CsvImportResult(count, warnings);
     }
 
     private String normalizeShelfName(String shelfName) {
@@ -205,7 +214,18 @@ public class ShelfLocationService {
         }
         return normalized;
     }
-}
 
+    private String value(String[] cols, int index) {
+        if (index < 0 || index >= cols.length || cols[index] == null) {
+            return "";
+        }
+        return cols[index].trim();
+    }
+
+    private String safeRowMessage(Exception ex) {
+        String message = ex.getMessage();
+        return message == null || message.isBlank() ? "不明なエラー" : message;
+    }
+}
 
 

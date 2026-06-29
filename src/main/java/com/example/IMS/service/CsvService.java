@@ -50,25 +50,25 @@ public class CsvService {
         this.dbIdentityResetService = dbIdentityResetService;
     }
 
-    public int importProducts(MultipartFile file) { return productService.importCsv(file); }
+    public CsvImportResult importProducts(MultipartFile file) { return productService.importCsvDetailed(file); }
     public String exportProducts() { return productService.exportCsv(); }
 
-    public int importSuppliers(MultipartFile file) { return supplierService.importCsv(file); }
+    public CsvImportResult importSuppliers(MultipartFile file) { return supplierService.importCsvDetailed(file); }
     public String exportSuppliers() { return supplierService.exportCsv(); }
 
-    public int importCategories(MultipartFile file) { return categoryService.importCsv(file); }
+    public CsvImportResult importCategories(MultipartFile file) { return categoryService.importCsvDetailed(file); }
     public String exportCategories() { return categoryService.exportCsv(); }
 
-    public int importUnits(MultipartFile file) { return unitSettingService.importCsv(file); }
+    public CsvImportResult importUnits(MultipartFile file) { return unitSettingService.importCsvDetailed(file); }
     public String exportUnits() { return unitSettingService.exportCsv(); }
 
     public int importUsers(MultipartFile file) { return userService.importUsersCsv(file); }
     public String exportUsers() { return userService.exportUsersCsv(); }
 
-    public int importShelves(MultipartFile file) { return shelfLocationService.importCsv(file); }
+    public CsvImportResult importShelves(MultipartFile file) { return shelfLocationService.importCsvDetailed(file); }
     public String exportShelves() { return shelfLocationService.exportCsv(); }
 
-    public void importByTargets(List<String> targets, Map<String, MultipartFile> fileMap) {
+    public List<String> importByTargets(List<String> targets, Map<String, MultipartFile> fileMap) {
         List<String> deduplicated = new ArrayList<>(new java.util.LinkedHashSet<>(targets));
         List<String> orderedTargets = new ArrayList<>();
         for (String target : deduplicated) {
@@ -81,22 +81,27 @@ public class CsvService {
             // Always import products last because it depends on other masters.
             orderedTargets.add("products");
         }
+        List<String> warnings = new ArrayList<>();
         for (String target : orderedTargets) {
             MultipartFile file = fileMap.get(target);
             switch (target) {
-                case "products" -> importProducts(file);
-                case "suppliers" -> importSuppliers(file);
-                case "categories" -> importCategories(file);
-                case "units" -> importUnits(file);
+                case "products" -> {
+                    CsvImportResult result = importProducts(file);
+                    warnings.addAll(result.warnings());
+                }
+                case "suppliers" -> warnings.addAll(importSuppliers(file).warnings());
+                case "categories" -> warnings.addAll(importCategories(file).warnings());
+                case "units" -> warnings.addAll(importUnits(file).warnings());
                 case "users" -> importUsers(file);
-                case "shelves" -> importShelves(file);
+                case "shelves" -> warnings.addAll(importShelves(file).warnings());
                 default -> {
                 }
             }
         }
+        return warnings;
     }
 
-    public void importFromDefaultExportFiles(List<String> targets, boolean replaceExisting) {
+    public List<String> importFromDefaultExportFiles(List<String> targets, boolean replaceExisting) {
         List<String> effectiveTargets = (targets == null || targets.isEmpty()) ? DEFAULT_ALL_TARGETS : targets;
         Map<String, MultipartFile> fileMap = new LinkedHashMap<>();
         List<String> importableTargets = new ArrayList<>();
@@ -109,12 +114,14 @@ public class CsvService {
             importableTargets.add(target);
         }
         if (importableTargets.isEmpty()) {
-            return;
+            return List.of();
         }
         if (replaceExisting) {
             clearByTargets(importableTargets);
         }
-        importByTargets(importableTargets, fileMap);
+        List<String> warnings = importByTargets(importableTargets, fileMap);
+        warnings.forEach(w -> org.slf4j.LoggerFactory.getLogger(CsvService.class).warn("CSV import warning: {}", w));
+        return warnings;
     }
 
     public void importUsersFromDefaultExportFile(boolean replaceExisting) {
