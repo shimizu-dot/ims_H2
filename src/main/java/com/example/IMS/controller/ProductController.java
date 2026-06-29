@@ -247,7 +247,7 @@ public class ProductController {
         try {
             productService.discontinue(id);
             redirectAttributes.addFlashAttribute("successMessage", "商品を取り扱い中止にしました");
-        } catch (IllegalArgumentException ex) {
+        } catch (Exception ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }
         return "redirect:/products";

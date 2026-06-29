@@ -153,7 +153,7 @@ public class SupplierController {
             if (!result.warnings().isEmpty()) {
                 redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
             }
-        } catch (IllegalArgumentException ex) {
+        } catch (Exception ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }
         return "redirect:/suppliers";

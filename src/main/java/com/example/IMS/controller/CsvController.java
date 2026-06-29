@@ -69,7 +69,7 @@ public class CsvController {
                 } else {
                     throw ex;
                 }
-            } catch (IllegalArgumentException retryEx) {
+            } catch (Exception retryEx) {
                 redirectAttributes.addFlashAttribute("errorMessage", safeMessage(retryEx, "処理中に失敗しました。"));
                 return "redirect:/csv";
             }
@@ -90,10 +90,14 @@ public class CsvController {
             redirectAttributes.addFlashAttribute("errorMessage", "仕入先登録のCSVファイルを選択してください。");
             return "redirect:/csv";
         }
-        var result = csvService.importSuppliers(file);
-        redirectAttributes.addFlashAttribute("successMessage", "仕入先登録のインポートが完了しました: " + result.count() + "件");
-        if (!result.warnings().isEmpty()) {
-            redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+        try {
+            var result = csvService.importSuppliers(file);
+            redirectAttributes.addFlashAttribute("successMessage", "仕入先登録のインポートが完了しました: " + result.count() + "件");
+            if (!result.warnings().isEmpty()) {
+                redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+            }
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", safeMessage(ex, "処理中に失敗しました。"));
         }
         return "redirect:/csv";
     }
@@ -111,10 +115,14 @@ public class CsvController {
             redirectAttributes.addFlashAttribute("errorMessage", "カテゴリ設定のCSVファイルを選択してください。");
             return "redirect:/csv";
         }
-        var result = csvService.importCategories(file);
-        redirectAttributes.addFlashAttribute("successMessage", "カテゴリ設定のインポートが完了しました: " + result.count() + "件");
-        if (!result.warnings().isEmpty()) {
-            redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+        try {
+            var result = csvService.importCategories(file);
+            redirectAttributes.addFlashAttribute("successMessage", "カテゴリ設定のインポートが完了しました: " + result.count() + "件");
+            if (!result.warnings().isEmpty()) {
+                redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+            }
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", safeMessage(ex, "処理中に失敗しました。"));
         }
         return "redirect:/csv";
     }
@@ -132,10 +140,14 @@ public class CsvController {
             redirectAttributes.addFlashAttribute("errorMessage", "単位設定のCSVファイルを選択してください。");
             return "redirect:/csv";
         }
-        var result = csvService.importUnits(file);
-        redirectAttributes.addFlashAttribute("successMessage", "単位設定のインポートが完了しました: " + result.count() + "件");
-        if (!result.warnings().isEmpty()) {
-            redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+        try {
+            var result = csvService.importUnits(file);
+            redirectAttributes.addFlashAttribute("successMessage", "単位設定のインポートが完了しました: " + result.count() + "件");
+            if (!result.warnings().isEmpty()) {
+                redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+            }
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", safeMessage(ex, "処理中に失敗しました。"));
         }
         return "redirect:/csv";
     }
@@ -153,7 +165,12 @@ public class CsvController {
             redirectAttributes.addFlashAttribute("errorMessage", "ユーザー登録のCSVファイルを選択してください。");
             return "redirect:/csv";
         }
-        csvService.importUsers(file);
+        try {
+            csvService.importUsers(file);
+            redirectAttributes.addFlashAttribute("successMessage", "ユーザー登録のインポートが完了しました。");
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", safeMessage(ex, "処理中に失敗しました。"));
+        }
         return "redirect:/csv";
     }
 
@@ -164,10 +181,14 @@ public class CsvController {
             redirectAttributes.addFlashAttribute("errorMessage", "棚番設定のCSVファイルを選択してください。");
             return "redirect:/csv";
         }
-        var result = csvService.importShelves(file);
-        redirectAttributes.addFlashAttribute("successMessage", "棚番設定のインポートが完了しました: " + result.count() + "件");
-        if (!result.warnings().isEmpty()) {
-            redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+        try {
+            var result = csvService.importShelves(file);
+            redirectAttributes.addFlashAttribute("successMessage", "棚番設定のインポートが完了しました: " + result.count() + "件");
+            if (!result.warnings().isEmpty()) {
+                redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
+            }
+        } catch (Exception ex) {
+            redirectAttributes.addFlashAttribute("errorMessage", safeMessage(ex, "処理中に失敗しました。"));
         }
         return "redirect:/csv";
     }
@@ -237,7 +258,7 @@ public class CsvController {
             if (!warnings.isEmpty()) {
                 redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", warnings));
             }
-        } catch (IllegalArgumentException ex) {
+        } catch (Exception ex) {
             redirectAttributes.addFlashAttribute("errorMessage", safeMessage(ex, "処理中に失敗しました。"));
         }
         return "redirect:/csv";

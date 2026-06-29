@@ -172,7 +172,7 @@ public class MasterController {
             if (!result.warnings().isEmpty()) {
                 redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
             }
-        } catch (IllegalArgumentException ex) {
+        } catch (Exception ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }
         return "redirect:/masters/categories";
@@ -306,7 +306,7 @@ public class MasterController {
             if (!result.warnings().isEmpty()) {
                 redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
             }
-        } catch (IllegalArgumentException ex) {
+        } catch (Exception ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }
         return "redirect:/masters/units";
@@ -419,7 +419,7 @@ public class MasterController {
             if (!result.warnings().isEmpty()) {
                 redirectAttributes.addFlashAttribute("errorMessage", String.join(" / ", result.warnings()));
             }
-        } catch (IllegalArgumentException ex) {
+        } catch (Exception ex) {
             redirectAttributes.addFlashAttribute("errorMessage", ex.getMessage());
         }
         return "redirect:/masters/shelves";
